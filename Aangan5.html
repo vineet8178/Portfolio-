@@ -1,0 +1,824 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact Us | AANGAN</title>
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --green: #123D32;
+      --ivory: #EDE9DF;
+      --charcoal: #252B29;
+      --gold: #B89B63;
+      --dark: #19231F;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      color: var(--charcoal);
+      background: #fff;
+    }
+
+    h1, h2, h3, h4 {
+      font-family: 'Playfair Display', serif;
+    }
+
+    /* NAVBAR */
+    .navbar {
+      background: var(--ivory);
+      padding: 15px 0;
+      box-shadow: 0 3px 15px rgba(0,0,0,0.05);
+    }
+
+    .logo-img {
+      width: 155px;
+      height: 55px;
+      object-fit: contain;
+    }
+
+    .navbar-nav .nav-link {
+      color: var(--charcoal);
+      font-size: 14px;
+      font-weight: 600;
+      margin: 0 12px;
+      transition: .3s;
+    }
+
+    .navbar-nav .nav-link:hover,
+    .navbar-nav .nav-link.active {
+      color: var(--gold);
+    }
+
+    .nav-contact {
+      background: var(--green);
+      color: white !important;
+      padding: 12px 22px !important;
+      border-radius: 3px;
+    }
+
+    .nav-contact:hover {
+      background: var(--gold);
+    }
+
+    /* HERO */
+    .contact-hero {
+      min-height: 470px;
+      background:
+        linear-gradient(rgba(13,31,25,.72), rgba(13,31,25,.72)),
+        url('https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=2000&q=85');
+      background-size: cover;
+      background-position: center;
+      display: flex;
+      align-items: center;
+      text-align: center;
+      color: white;
+    }
+
+    .hero-content {
+      max-width: 850px;
+      margin: auto;
+      padding: 75px 20px;
+    }
+
+    .section-label {
+      color: var(--gold);
+      font-size: 12px;
+      letter-spacing: 3px;
+      font-weight: 700;
+      text-transform: uppercase;
+      margin-bottom: 16px;
+    }
+
+    .contact-hero h1 {
+      font-size: clamp(42px, 6vw, 65px);
+      margin-bottom: 20px;
+    }
+
+    .contact-hero p {
+      max-width: 650px;
+      margin: auto;
+      color: #e7e7e7;
+      line-height: 1.8;
+      font-size: 15px;
+    }
+
+    /* COMMON */
+    .section-padding {
+      padding: 95px 0;
+    }
+
+    .section-title {
+      color: var(--green);
+      font-size: clamp(32px, 4vw, 44px);
+      margin-bottom: 18px;
+    }
+
+    .section-description {
+      color: #777;
+      font-size: 14px;
+      line-height: 1.9;
+    }
+
+    /* CONTACT INFO */
+    .info-section {
+      background: var(--ivory);
+    }
+
+    .info-card {
+      background: white;
+      padding: 35px 25px;
+      height: 100%;
+      border-bottom: 3px solid var(--gold);
+      transition: .3s;
+    }
+
+    .info-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 12px 30px rgba(0,0,0,.07);
+    }
+
+    .info-icon {
+      width: 55px;
+      height: 55px;
+      background: var(--green);
+      color: var(--gold);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 21px;
+      margin-bottom: 22px;
+    }
+
+    .info-card h3 {
+      color: var(--green);
+      font-size: 21px;
+      margin-bottom: 12px;
+    }
+
+    .info-card p {
+      color: #777;
+      font-size: 13px;
+      line-height: 1.8;
+      margin-bottom: 7px;
+    }
+
+    .info-card a {
+      color: var(--green);
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    /* FORM SECTION */
+    .form-section {
+      background: white;
+    }
+
+    .contact-form-wrap {
+      background: #fff;
+      padding: 45px;
+      box-shadow: 0 10px 45px rgba(0,0,0,.07);
+      border: 1px solid #eeeae2;
+    }
+
+    .form-heading {
+      color: var(--green);
+      font-size: 31px;
+      margin-bottom: 12px;
+    }
+
+    .form-intro {
+      color: #777;
+      font-size: 13px;
+      line-height: 1.8;
+      margin-bottom: 30px;
+    }
+
+    .form-label {
+      color: var(--green);
+      font-size: 12px;
+      font-weight: 700;
+      margin-bottom: 9px;
+    }
+
+    .form-control,
+    .form-select {
+      border: 1px solid #ddd8cd;
+      border-radius: 0;
+      padding: 13px 15px;
+      font-size: 13px;
+      box-shadow: none !important;
+    }
+
+    .form-control:focus,
+    .form-select:focus {
+      border-color: var(--gold);
+    }
+
+    textarea.form-control {
+      min-height: 145px;
+      resize: vertical;
+    }
+
+    .submit-btn {
+      width: 100%;
+      padding: 15px;
+      border: none;
+      background: var(--green);
+      color: white;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      transition: .3s;
+    }
+
+    .submit-btn:hover {
+      background: var(--gold);
+    }
+
+    .form-image {
+      width: 100%;
+      height: 100%;
+      min-height: 590px;
+      object-fit: cover;
+    }
+
+    /* MAP */
+    .location-section {
+      background: var(--ivory);
+    }
+
+    .location-image {
+      width: 100%;
+      height: 390px;
+      object-fit: cover;
+    }
+
+    .location-content {
+      padding: 25px 20px 25px 40px;
+    }
+
+    .location-content h3 {
+      color: var(--green);
+      font-size: 27px;
+      margin-bottom: 18px;
+    }
+
+    .location-content p {
+      color: #777;
+      font-size: 14px;
+      line-height: 1.9;
+      margin-bottom: 20px;
+    }
+
+    .gold-btn {
+      display: inline-block;
+      background: var(--gold);
+      color: white;
+      text-decoration: none;
+      padding: 14px 28px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      transition: .3s;
+    }
+
+    .gold-btn:hover {
+      background: var(--green);
+      color: white;
+    }
+
+    /* FAQ */
+    .faq-section {
+      background: white;
+    }
+
+    .accordion-item {
+      border: 1px solid #eeeae2;
+      border-radius: 0 !important;
+      margin-bottom: 14px;
+    }
+
+    .accordion-button {
+      color: var(--green);
+      font-weight: 700;
+      font-size: 14px;
+      padding: 20px;
+      box-shadow: none !important;
+    }
+
+    .accordion-button:not(.collapsed) {
+      background: var(--ivory);
+      color: var(--green);
+    }
+
+    .accordion-body {
+      color: #777;
+      font-size: 13px;
+      line-height: 1.9;
+    }
+
+    /* CTA */
+    .contact-cta {
+      background:
+        linear-gradient(rgba(18,61,50,.93), rgba(18,61,50,.93)),
+        url('https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?auto=format&fit=crop&w=1800&q=85');
+      background-size: cover;
+      background-position: center;
+      padding: 85px 20px;
+      text-align: center;
+      color: white;
+    }
+
+    .contact-cta h2 {
+      font-size: clamp(32px, 4vw, 44px);
+      margin-bottom: 18px;
+    }
+
+    .contact-cta p {
+      color: #ddd;
+      font-size: 14px;
+      max-width: 650px;
+      margin: 0 auto 28px;
+      line-height: 1.8;
+    }
+
+    /* FOOTER */
+    footer {
+      background: var(--dark);
+      color: white;
+      padding: 75px 0 25px;
+    }
+
+    .footer-logo {
+      width: 150px;
+      height: 55px;
+      object-fit: contain;
+      margin-bottom: 20px;
+    }
+
+    .footer-about {
+      color: #b8c0bb;
+      font-size: 13px;
+      line-height: 1.9;
+      max-width: 310px;
+    }
+
+    footer h4 {
+      color: var(--gold);
+      font-family: 'DM Sans', sans-serif;
+      font-size: 14px;
+      font-weight: 700;
+      margin-bottom: 23px;
+    }
+
+    .footer-links {
+      list-style: none;
+      padding: 0;
+    }
+
+    .footer-links li {
+      margin-bottom: 13px;
+    }
+
+    .footer-links a {
+      color: #b8c0bb;
+      text-decoration: none;
+      font-size: 13px;
+      transition: .3s;
+    }
+
+    .footer-links a:hover {
+      color: var(--gold);
+      padding-left: 4px;
+    }
+
+    .footer-contact p {
+      color: #b8c0bb;
+      font-size: 13px;
+      margin-bottom: 15px;
+    }
+
+    .footer-contact i {
+      color: var(--gold);
+      margin-right: 10px;
+    }
+
+    .footer-bottom {
+      border-top: 1px solid #34413a;
+      margin-top: 50px;
+      padding-top: 22px;
+      color: #9ba59f;
+      font-size: 12px;
+      text-align: center;
+    }
+
+    @media (max-width: 991px) {
+      .navbar-nav {
+        padding: 15px 0;
+      }
+
+      .nav-contact {
+        display: inline-block;
+        width: fit-content;
+      }
+
+      .location-content {
+        padding: 35px 10px;
+      }
+
+      .form-image {
+        min-height: 350px;
+      }
+    }
+
+    @media (max-width: 767px) {
+      .contact-hero {
+        min-height: 400px;
+      }
+
+      .section-padding {
+        padding: 70px 0;
+      }
+
+      .contact-form-wrap {
+        padding: 25px;
+      }
+
+      .location-image {
+        height: 280px;
+      }
+    }
+
+      .footer-logo {
+    color: #d4b978;
+    font-size: 28px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-decoration: none;
+} 
+
+
+  </style>
+</head>
+
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar navbar-expand-lg sticky-top">
+    <div class="container">
+      <a class="navbar-brand" href="index.html">
+        <img src="images/aangan logo.png" alt="AANGAN Logo" class="logo-img">
+      </a>
+
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse" id="mainNav">
+        <ul class="navbar-nav ms-auto align-items-lg-center">
+          <li class="nav-item"><a class="nav-link" href="Aangan1.html">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="Aangan2.html">Buy Property</a></li>
+          <li class="nav-item"><a class="nav-link" href="Aangan3.html">Rent Property</a></li>
+          <li class="nav-item"><a class="nav-link" href="Aangan4.html">About Us</a></li>
+          <li class="nav-item"><a class="nav-link active" href="Aangan5.html">Contact</a></li>
+          <li class="nav-item ms-lg-2">
+            <a class="nav-link nav-contact" href="Aangan5.html">Get In Touch</a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="contact-hero">
+    <div class="container">
+      <div class="hero-content">
+        <div class="section-label">We Would Love To Hear From You</div>
+        <h1>Let's Start A Conversation.</h1>
+        <p>
+          Have a question about buying or renting a property?
+          Our team is here to help you take the next step towards finding your space.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT INFORMATION -->
+  <section class="section-padding info-section">
+    <div class="container">
+
+      <div class="text-center mb-5">
+        <div class="section-label">Reach Out To Us</div>
+        <h2 class="section-title">We're Just A Message Away.</h2>
+        <p class="section-description">
+          Choose the easiest way to connect with the AANGAN team.
+        </p>
+      </div>
+
+      <div class="row g-4">
+
+        <div class="col-lg-4 col-md-6">
+          <div class="info-card">
+            <div class="info-icon"><i class="fas fa-phone"></i></div>
+            <h3>Call Us</h3>
+            <p>Speak with our team for property enquiries and assistance.</p>
+            <a href="tel:+919876543210">+91 98765 43210</a>
+          </div>
+        </div>
+
+        <div class="col-lg-4 col-md-6">
+          <div class="info-card">
+            <div class="info-icon"><i class="fas fa-envelope"></i></div>
+            <h3>Email Us</h3>
+            <p>Send us your questions and we will be happy to connect.</p>
+            <a href="mailto:hello@aangan.com">hello@aangan.com</a>
+          </div>
+        </div>
+
+        <div class="col-lg-4 col-md-6">
+          <div class="info-card">
+            <div class="info-icon"><i class="fas fa-map-marker-alt"></i></div>
+            <h3>Visit Us</h3>
+            <p>Connect with us for property-related conversations.</p>
+            <a href="#location">New Delhi, India</a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT FORM -->
+  <section class="section-padding form-section">
+    <div class="container">
+      <div class="row g-0 align-items-stretch">
+
+        <div class="col-lg-6">
+          <div class="contact-form-wrap h-100">
+            <div class="section-label">Send An Enquiry</div>
+            <h2 class="form-heading">Tell Us What You're Looking For.</h2>
+            <p class="form-intro">
+              Fill in the details below and share what kind of property
+              you are interested in. Our team will be happy to assist.
+            </p>
+
+            <form id="contactForm">
+
+              <div class="row g-3">
+
+                <div class="col-md-6">
+                  <label class="form-label">FULL NAME</label>
+                  <input type="text" class="form-control" placeholder="Your name" required>
+                </div>
+
+                <div class="col-md-6">
+                  <label class="form-label">EMAIL ADDRESS</label>
+                  <input type="email" class="form-control" placeholder="Your email" required>
+                </div>
+
+                <div class="col-md-6">
+                  <label class="form-label">PHONE NUMBER</label>
+                  <input type="tel" class="form-control" placeholder="Your phone number" required>
+                </div>
+
+                <div class="col-md-6">
+                  <label class="form-label">I AM INTERESTED IN</label>
+                  <select class="form-select" required>
+                    <option value="">Select an option</option>
+                    <option>Buying a Property</option>
+                    <option>Renting a Property</option>
+                    <option>Property Consultation</option>
+                    <option>Other Enquiry</option>
+                  </select>
+                </div>
+
+                <div class="col-12">
+                  <label class="form-label">YOUR MESSAGE</label>
+                  <textarea class="form-control" placeholder="Tell us about your requirements..." required></textarea>
+                </div>
+
+                <div class="col-12">
+                  <button type="submit" class="submit-btn">
+                    SEND YOUR ENQUIRY <i class="fas fa-arrow-right ms-2"></i>
+                  </button>
+                </div>
+
+              </div>
+
+            </form>
+
+            <p id="formMessage" class="mt-3 mb-0" style="display:none; color:#123D32; font-size:13px;">
+              Thank you! Your demo enquiry has been received on this page.
+            </p>
+          </div>
+        </div>
+
+        <div class="col-lg-6">
+          <img
+            src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1000&q=85"
+            alt="Elegant residential interior"
+            class="form-image">
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- LOCATION -->
+  <section class="section-padding location-section" id="location">
+    <div class="container">
+      <div class="row align-items-center g-5">
+
+        <div class="col-lg-6">
+          <img
+            src="https://images.unsplash.com/photo-1600607687644-c7171b42498f?auto=format&fit=crop&w=1000&q=85"
+            alt="Modern home interior"
+            class="location-image">
+        </div>
+
+        <div class="col-lg-6">
+          <div class="location-content">
+            <div class="section-label">Our Location</div>
+            <h2 class="section-title">Let's Connect In New Delhi.</h2>
+            <p>
+              AANGAN is presented as a Delhi-based property brand.
+              Reach out to discuss your property requirements, arrange
+              an enquiry or learn more about our services.
+            </p>
+            <p><i class="fas fa-map-marker-alt me-2" style="color:#B89B63;"></i> New Delhi, India</p>
+            <a href="https://www.google.com/maps/search/?api=1&query=New+Delhi+India" target="_blank" rel="noopener" class="gold-btn">
+              EXPLORE LOCATION
+            </a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="section-padding faq-section">
+    <div class="container">
+
+      <div class="text-center mb-5">
+        <div class="section-label">Need To Know More?</div>
+        <h2 class="section-title">Frequently Asked Questions</h2>
+        <p class="section-description">
+          A few quick answers to help you get started.
+        </p>
+      </div>
+
+      <div class="row justify-content-center">
+        <div class="col-lg-9">
+
+          <div class="accordion" id="faqAccordion">
+
+            <div class="accordion-item">
+              <h2 class="accordion-header">
+                <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#faqOne">
+                  How can I enquire about a property?
+                </button>
+              </h2>
+              <div id="faqOne" class="accordion-collapse collapse show" data-bs-parent="#faqAccordion">
+                <div class="accordion-body">
+                  You can use the enquiry form on this page or contact us by phone or email to share your property requirements.
+                </div>
+              </div>
+            </div>
+
+            <div class="accordion-item">
+              <h2 class="accordion-header">
+                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faqTwo">
+                  Can I get assistance with both buying and renting?
+                </button>
+              </h2>
+              <div id="faqTwo" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                <div class="accordion-body">
+                  Yes. You can share whether you are looking to buy or rent, and the team can guide you with the relevant enquiry.
+                </div>
+              </div>
+            </div>
+
+            <div class="accordion-item">
+              <h2 class="accordion-header">
+                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faqThree">
+                  Can I schedule a property visit?
+                </button>
+              </h2>
+              <div id="faqThree" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                <div class="accordion-body">
+                  You can mention your preferred property in the enquiry form and ask about arranging a visit.
+                </div>
+              </div>
+            </div>
+
+            <div class="accordion-item">
+              <h2 class="accordion-header">
+                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faqFour">
+                  What information should I include in my enquiry?
+                </button>
+              </h2>
+              <div id="faqFour" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                <div class="accordion-body">
+                  Include your name, contact details, preferred location, budget and whether you want to buy or rent.
+                </div>
+              </div>
+            </div>
+
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="contact-cta">
+    <div class="container">
+      <div class="section-label">Your Next Step Starts Here</div>
+      <h2>Let's Find The Right Space For You.</h2>
+      <p>
+        Every great home begins with a conversation.
+        Connect with AANGAN and start exploring your possibilities.
+      </p>
+      <a href="#contactForm" class="gold-btn">SEND AN ENQUIRY</a>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="container">
+      <div class="row g-5">
+
+        <div class="col-lg-4 col-md-6">
+     <a href="index.html" class="footer-logo">AANGAN</a>
+          <p class="footer-about">
+            AANGAN brings thoughtful spaces and meaningful living together.
+            Discover properties that feel like home.
+          </p>
+        </div>
+
+        <div class="col-lg-2 col-md-6">
+          <h4>QUICK LINKS</h4>
+          <ul class="footer-links">
+            <li><a href="Aangan1.html">Home</a></li>
+            <li><a href="Aangan2.html">Buy Property</a></li>
+            <li><a href="Aangan3.html">Rent Property</a></li>
+            <li><a href="Aangan4.html">About Us</a></li>
+            <li><a href="Aangan5.html">Contact</a></li>
+          </ul>
+        </div>
+
+        <div class="col-lg-3 col-md-6">
+          <h4>OUR SERVICES</h4>
+          <ul class="footer-links">
+            <li><a href="Aangan2.html">Property Buying</a></li>
+            <li><a href="Aangan3.html">Property Renting</a></li>
+            <li><a href="Aangan5.html.html">Property Consultation</a></li>
+            <li><a href="Aangan5.html">Property Assistance</a></li>
+          </ul>
+        </div>
+
+        <div class="col-lg-3 col-md-6">
+          <h4>GET IN TOUCH</h4>
+          <div class="footer-contact">
+            <p><i class="fas fa-map-marker-alt"></i> New Delhi, India</p>
+            <p><i class="fas fa-envelope"></i> hello@aangan.com</p>
+            <p><i class="fas fa-phone"></i> +91 98765 43210</p>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="footer-bottom">
+        © 2026 AANGAN. All Rights Reserved. | Designed with Care.
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+  <script>
+    document.getElementById('contactForm').addEventListener('submit', function(event) {
+      event.preventDefault();
+      document.getElementById('formMessage').style.display = 'block';
+      this.reset();
+    });
+  </script>
+
+</body>
+</html>

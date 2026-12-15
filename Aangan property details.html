@@ -1,0 +1,878 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Property Details | AANGAN</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --green: #183D32;
+    --gold: #B09A62;
+    --ivory: #F7F6F1;
+    --dark: #242B27;
+    --grey: #747B75;
+    --white: #fff;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--ivory);
+    color: var(--dark);
+    line-height: 1.6;
+}
+
+a { text-decoration: none; color: inherit; }
+button, input, textarea { font: inherit; }
+
+.container {
+    width: min(1160px, 90%);
+    margin: auto;
+}
+
+/* HEADER */
+header {
+    background: var(--white);
+    border-bottom: 1px solid #e9e7df;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.navbar {
+    min-height: 82px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 25px;
+}
+
+.logo {
+    color: var(--green);
+    font-family: 'Playfair Display', serif;
+    font-size: 31px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.logo span { color: var(--gold); }
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+}
+
+.nav-links a {
+    font-size: 13px;
+    font-weight: 600;
+    color: #454c47;
+    transition: .3s;
+}
+
+.nav-links a:hover,
+.nav-links .active { color: var(--gold); }
+
+.nav-btn {
+    background: var(--green);
+    color: white !important;
+    padding: 12px 21px;
+    border-radius: 3px;
+}
+
+.menu-btn {
+    display: none;
+    border: 0;
+    background: none;
+    color: var(--green);
+    font-size: 27px;
+    cursor: pointer;
+}
+
+/* BREADCRUMB */
+.breadcrumb {
+    padding: 25px 0 15px;
+    color: var(--grey);
+    font-size: 12px;
+}
+
+.breadcrumb a:hover { color: var(--gold); }
+.breadcrumb span { margin: 0 9px; }
+
+/* PROPERTY HEADING */
+.property-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: end;
+    gap: 20px;
+    margin: 10px 0 28px;
+}
+
+.eyebrow {
+    color: var(--gold);
+    text-transform: uppercase;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    margin-bottom: 8px;
+}
+
+h1, h2, h3 {
+    font-family: 'Playfair Display', serif;
+    font-weight: 600;
+}
+
+h1 {
+    color: var(--green);
+    font-size: clamp(30px, 4vw, 43px);
+    line-height: 1.2;
+}
+
+.location {
+    color: var(--grey);
+    font-size: 14px;
+    margin-top: 9px;
+}
+
+.price {
+    color: var(--green);
+    font-size: 27px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.price small {
+    display: block;
+    color: var(--grey);
+    font-size: 11px;
+    font-weight: 400;
+    text-align: right;
+}
+
+/* IMAGE GALLERY */
+.gallery {
+    display: grid;
+    grid-template-columns: 1.7fr 1fr 1fr;
+    grid-template-rows: 190px 190px;
+    gap: 10px;
+    overflow: hidden;
+    border-radius: 5px;
+}
+
+.gallery img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    cursor: pointer;
+    transition: transform .5s;
+}
+
+.gallery img:hover { transform: scale(1.04); }
+
+.gallery .main-image {
+    grid-row: span 2;
+}
+
+.gallery-item {
+    position: relative;
+    overflow: hidden;
+}
+
+.view-gallery {
+    position: absolute;
+    bottom: 15px;
+    right: 15px;
+    background: white;
+    color: var(--green);
+    border: 0;
+    padding: 10px 16px;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    border-radius: 2px;
+}
+
+/* PROPERTY INFO */
+.property-content {
+    display: grid;
+    grid-template-columns: 1fr 350px;
+    gap: 55px;
+    padding: 55px 0 75px;
+    align-items: start;
+}
+
+.section {
+    padding-bottom: 32px;
+    margin-bottom: 32px;
+    border-bottom: 1px solid #e1dfd7;
+}
+
+.section h2 {
+    color: var(--green);
+    font-size: 27px;
+    margin-bottom: 18px;
+}
+
+.section p {
+    color: var(--grey);
+    font-size: 14px;
+    line-height: 1.9;
+}
+
+/* SPECS */
+.specs {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+    margin: 25px 0 35px;
+}
+
+.spec {
+    background: white;
+    padding: 18px 10px;
+    text-align: center;
+    border: 1px solid #eae8df;
+}
+
+.spec-icon {
+    font-size: 22px;
+    color: var(--gold);
+    margin-bottom: 7px;
+}
+
+.spec strong {
+    display: block;
+    color: var(--green);
+    font-size: 17px;
+}
+
+.spec small {
+    color: var(--grey);
+    font-size: 11px;
+}
+
+/* AMENITIES */
+.amenities {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 17px;
+}
+
+.amenity {
+    color: #59615b;
+    font-size: 13px;
+}
+
+.amenity span {
+    color: var(--gold);
+    margin-right: 9px;
+    font-weight: bold;
+}
+
+/* LOCATION */
+.location-box {
+    background: #eaece5;
+    padding: 24px;
+    border-left: 3px solid var(--gold);
+}
+
+.location-box h3 {
+    color: var(--green);
+    font-size: 20px;
+    margin-bottom: 8px;
+}
+
+.location-box p {
+    font-size: 13px;
+    color: var(--grey);
+}
+
+/* ENQUIRY CARD */
+.contact-card {
+    background: white;
+    padding: 30px 25px;
+    border: 1px solid #e8e6de;
+    box-shadow: 0 12px 35px rgba(24,61,50,.06);
+    position: sticky;
+    top: 105px;
+}
+
+.contact-card h2 {
+    font-size: 25px;
+    color: var(--green);
+    margin-bottom: 7px;
+}
+
+.contact-card > p {
+    color: var(--grey);
+    font-size: 12px;
+    margin-bottom: 22px;
+}
+
+.form-group { margin-bottom: 15px; }
+
+.form-group label {
+    display: block;
+    color: #505851;
+    font-size: 12px;
+    font-weight: 600;
+    margin-bottom: 6px;
+}
+
+.form-group input,
+.form-group textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #dedfd8;
+    background: #fcfcfa;
+    outline: none;
+    font-size: 13px;
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+    border-color: var(--gold);
+}
+
+.form-group textarea {
+    height: 90px;
+    resize: vertical;
+}
+
+.submit-btn {
+    width: 100%;
+    border: none;
+    background: var(--green);
+    color: white;
+    padding: 14px;
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 700;
+    transition: .3s;
+}
+
+.submit-btn:hover { background: #285747; }
+
+.contact-note {
+    text-align: center;
+    color: var(--grey);
+    font-size: 10px;
+    margin-top: 13px;
+}
+
+/* SIMILAR PROPERTIES */
+.similar {
+    background: #eeeee8;
+    padding: 65px 0;
+}
+
+.section-title {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.section-title .eyebrow { margin-bottom: 7px; }
+
+.section-title h2 {
+    color: var(--green);
+    font-size: 34px;
+}
+
+.property-cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+}
+
+.property-card {
+    background: white;
+    overflow: hidden;
+}
+
+.property-card img {
+    width: 100%;
+    height: 210px;
+    object-fit: cover;
+    display: block;
+}
+
+.card-info { padding: 20px; }
+
+.card-info h3 {
+    color: var(--green);
+    font-size: 21px;
+    margin-bottom: 5px;
+}
+
+.card-info p {
+    color: var(--grey);
+    font-size: 12px;
+}
+
+.card-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 17px;
+    padding-top: 14px;
+    border-top: 1px solid #eee;
+}
+
+.card-bottom strong {
+    color: var(--green);
+    font-size: 16px;
+}
+
+.card-bottom a {
+    color: var(--gold);
+    font-size: 12px;
+    font-weight: 700;
+}
+
+/* FOOTER */
+footer {
+    background: #142e26;
+    color: white;
+    padding: 48px 0 20px;
+}
+
+.footer-content {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr 1fr;
+    gap: 40px;
+    padding-bottom: 35px;
+}
+
+.footer-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 30px;
+    letter-spacing: 2px;
+    margin-bottom: 12px;
+}
+
+.footer-logo span { color: var(--gold); }
+
+.footer-content p {
+    color: #c2ccc5;
+    font-size: 12px;
+    line-height: 1.9;
+    max-width: 330px;
+}
+
+.footer-content h3 {
+    color: white;
+    font-size: 18px;
+    margin-bottom: 15px;
+}
+
+.footer-links a {
+    display: block;
+    color: #c2ccc5;
+    font-size: 12px;
+    margin-bottom: 10px;
+}
+
+.footer-links a:hover { color: var(--gold); }
+
+.copyright {
+    border-top: 1px solid #355047;
+    padding-top: 18px;
+    text-align: center;
+    color: #b9c4bd;
+    font-size: 11px;
+}
+
+/* GALLERY MODAL */
+.modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,.92);
+    z-index: 500;
+    align-items: center;
+    justify-content: center;
+    padding: 25px;
+}
+
+.modal img {
+    max-width: 90%;
+    max-height: 85vh;
+    object-fit: contain;
+}
+
+.modal-close {
+    position: absolute;
+    top: 20px;
+    right: 30px;
+    color: white;
+    background: none;
+    border: none;
+    font-size: 35px;
+    cursor: pointer;
+}
+
+/* RESPONSIVE */
+@media (max-width: 900px) {
+    .nav-links { gap: 15px; }
+    .property-content { grid-template-columns: 1fr 300px; gap: 25px; }
+    .gallery { grid-template-rows: 160px 160px; }
+}
+
+@media (max-width: 700px) {
+    .navbar { min-height: 70px; }
+    .menu-btn { display: block; }
+    .nav-links {
+        display: none;
+        position: absolute;
+        top: 70px;
+        left: 0;
+        width: 100%;
+        background: white;
+        padding: 20px 5%;
+        flex-direction: column;
+        align-items: flex-start;
+        box-shadow: 0 10px 15px rgba(0,0,0,.08);
+    }
+    .nav-links.show { display: flex; }
+    .property-heading { align-items: flex-start; flex-direction: column; }
+    .price small { text-align: left; }
+    .gallery {
+        grid-template-columns: 1fr 1fr;
+        grid-template-rows: 230px 130px;
+    }
+    .gallery .main-image { grid-column: span 2; grid-row: auto; }
+    .gallery-item:nth-child(4),
+    .gallery-item:nth-child(5) { display: none; }
+    .property-content { grid-template-columns: 1fr; padding: 35px 0 50px; }
+    .contact-card { position: static; }
+    .specs { grid-template-columns: repeat(2, 1fr); }
+    .property-cards { grid-template-columns: 1fr; }
+    .property-card img { height: 230px; }
+    .footer-content { grid-template-columns: 1fr 1fr; }
+    .footer-content > div:first-child { grid-column: span 2; }
+}
+
+@media (max-width: 420px) {
+    .amenities { grid-template-columns: 1fr; }
+    .gallery { grid-template-rows: 190px 110px; }
+    .footer-content { grid-template-columns: 1fr; }
+    .footer-content > div:first-child { grid-column: auto; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="container navbar">
+        <a href="index.html" class="logo">AANGAN<span>.</span></a>
+
+        <button class="menu-btn" onclick="toggleMenu()" aria-label="Open navigation">☰</button>
+
+        <nav class="nav-links" id="navLinks">
+            <a href="Aangan1.html">Home</a>
+            <a href="Aangan2.html" class="active">Buy</a>
+            <a href="Aangan3.html">Rent</a>
+            <a href="Aangan4.html">About</a>
+            <a href="Aangan5.html" class="nav-btn">Contact Us</a>
+        </nav>
+    </div>
+</header>
+
+<main class="container">
+
+    <div class="breadcrumb">
+        <a href="Aangan1.html">Home</a>
+        <span>/</span>
+        <a href="Aangan2.html">Buy Properties</a>
+        <span>/</span>
+        Property Details
+    </div>
+
+    <section class="property-heading">
+        <div>
+            <p class="eyebrow">Exclusive Property</p>
+            <h1>Luxury 3 BHK Apartment</h1>
+            <p class="location">⌖ South Delhi, New Delhi, India</p>
+        </div>
+
+        <div class="price">
+            ₹85 Lakh
+            <small>Asking Price</small>
+        </div>
+    </section>
+
+    <section class="gallery">
+        <div class="gallery-item main-image">
+            <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1200&q=85" alt="Luxury apartment living room" onclick="openImage(this)">
+            <button class="view-gallery" onclick="openImage(this.previousElementSibling)">View Gallery ↗</button>
+        </div>
+
+        <div class="gallery-item">
+            <img src="https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&w=700&q=85" alt="Modern home interior" onclick="openImage(this)">
+        </div>
+
+        <div class="gallery-item">
+            <img src="https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?auto=format&fit=crop&w=700&q=85" alt="Premium apartment interior" onclick="openImage(this)">
+        </div>
+
+        <div class="gallery-item">
+            <img src="https://images.unsplash.com/photo-1600607687644-c7171b42498f?auto=format&fit=crop&w=700&q=85" alt="Modern property design" onclick="openImage(this)">
+        </div>
+
+        <div class="gallery-item">
+            <img src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=700&q=85" alt="Elegant living area" onclick="openImage(this)">
+        </div>
+    </section>
+
+    <section class="property-content">
+
+        <div class="property-main">
+
+            <div class="specs">
+                <div class="spec">
+                    <div class="spec-icon">⌂</div>
+                    <strong>3 BHK</strong>
+                    <small>Bedrooms</small>
+                </div>
+                <div class="spec">
+                    <div class="spec-icon">♨</div>
+                    <strong>2</strong>
+                    <small>Bathrooms</small>
+                </div>
+                <div class="spec">
+                    <div class="spec-icon">▧</div>
+                    <strong>1450</strong>
+                    <small>Sq. Ft.</small>
+                </div>
+                <div class="spec">
+                    <div class="spec-icon">▤</div>
+                    <strong>1</strong>
+                    <small>Parking</small>
+                </div>
+            </div>
+
+            <div class="section">
+                <h2>Property Overview</h2>
+                <p>
+                    Discover comfortable and elegant living in this beautifully
+                    designed 3 BHK apartment in South Delhi. Featuring spacious
+                    interiors, modern finishes and a thoughtfully planned layout,
+                    this home offers an ideal combination of style, comfort and
+                    convenience.
+                    <br><br>
+                    Designed for contemporary family living, the apartment offers
+                    generous natural light, welcoming living spaces and convenient
+                    access to everyday essentials.
+                </p>
+            </div>
+
+            <div class="section">
+                <h2>Property Details</h2>
+                <div class="amenities">
+                    <div class="amenity"><span>✓</span> Property Type: Apartment</div>
+                    <div class="amenity"><span>✓</span> Furnishing: Semi-Furnished</div>
+                    <div class="amenity"><span>✓</span> Property Status: Ready to Move</div>
+                    <div class="amenity"><span>✓</span> Floor: 4th Floor</div>
+                    <div class="amenity"><span>✓</span> Facing: North-East</div>
+                    <div class="amenity"><span>✓</span> Ownership: Freehold</div>
+                </div>
+            </div>
+
+            <div class="section">
+                <h2>Premium Amenities</h2>
+                <div class="amenities">
+                    <div class="amenity"><span>✓</span> 24/7 Security</div>
+                    <div class="amenity"><span>✓</span> Dedicated Parking</div>
+                    <div class="amenity"><span>✓</span> Lift Facility</div>
+                    <div class="amenity"><span>✓</span> Power Backup</div>
+                    <div class="amenity"><span>✓</span> Modular Kitchen</div>
+                    <div class="amenity"><span>✓</span> Balcony</div>
+                    <div class="amenity"><span>✓</span> CCTV Surveillance</div>
+                    <div class="amenity"><span>✓</span> Nearby Market</div>
+                </div>
+            </div>
+
+            <div class="section">
+                <h2>Location</h2>
+                <div class="location-box">
+                    <h3>South Delhi, New Delhi</h3>
+                    <p>
+                        Located in a well-connected residential area with access
+                        to schools, shopping centres, healthcare facilities and
+                        public transportation.
+                    </p>
+                </div>
+            </div>
+
+        </div>
+
+        <aside class="contact-card" id="enquiry">
+            <h2>Interested in this property?</h2>
+            <p>Share your details and our property consultant will get in touch.</p>
+
+            <form id="enquiryForm">
+                <div class="form-group">
+                    <label for="name">Full Name</label>
+                    <input type="text" id="name" placeholder="Enter your name" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="email">Email Address</label>
+                    <input type="email" id="email" placeholder="Enter your email" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="phone">Phone Number</label>
+                    <input type="tel" id="phone" placeholder="Enter phone number" pattern="[0-9]{10}" maxlength="10" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="message">Your Message</label>
+                    <textarea id="message" placeholder="I am interested in this property..."></textarea>
+                </div>
+
+                <button type="submit" class="submit-btn">SEND ENQUIRY →</button>
+            </form>
+
+            <p class="contact-note">Your information will be kept private.</p>
+        </aside>
+
+    </section>
+</main>
+
+<section class="similar">
+    <div class="container">
+        <div class="section-title">
+            <p class="eyebrow">Explore More</p>
+            <h2>Similar Properties</h2>
+        </div>
+
+        <div class="property-cards">
+
+            <article class="property-card">
+                <img src="https://images.unsplash.com/photo-1600047509807-ba8f99d2cdde?auto=format&fit=crop&w=800&q=85" alt="Modern family home">
+                <div class="card-info">
+                    <h3>Modern Family Home</h3>
+                    <p>⌖ Greater Kailash, Delhi</p>
+                    <div class="card-bottom">
+                        <strong>₹95 Lakh</strong>
+                        <a href="Aangan2.html">Explore →</a>
+                    </div>
+                </div>
+            </article>
+
+            <article class="property-card">
+                <img src="https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?auto=format&fit=crop&w=800&q=85" alt="Elegant apartment">
+                <div class="card-info">
+                    <h3>Elegant City Apartment</h3>
+                    <p>⌖ Saket, Delhi</p>
+                    <div class="card-bottom">
+                        <strong>₹72 Lakh</strong>
+                        <a href="Aangan2.html">Explore →</a>
+                    </div>
+                </div>
+            </article>
+
+            <article class="property-card">
+                <img src="https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&w=800&q=85" alt="Luxury residential property">
+                <div class="card-info">
+                    <h3>Premium Residence</h3>
+                    <p>⌖ Vasant Kunj, Delhi</p>
+                    <div class="card-bottom">
+                        <strong>₹1.1 Crore</strong>
+                        <a href="Aangan2.html">Explore →</a>
+                    </div>
+                </div>
+            </article>
+
+        </div>
+    </div>
+</section>
+
+<footer>
+    <div class="container">
+        <div class="footer-content">
+
+            <div>
+                <div class="footer-logo">AANGAN<span>.</span></div>
+                <p>
+                    Find a place that feels like home. Discover thoughtfully
+                    selected properties and make your next move with confidence.
+                </p>
+            </div>
+
+            <div class="footer-links">
+                <h3>Quick Links</h3>
+                <a href="Aangan1.html">Home</a>
+                <a href="Aangan2.html">Buy Properties</a>
+                <a href="Aangan3.html">Rent Properties</a>
+                <a href="Aangan4.html">About Us</a>
+            </div>
+
+            <div class="footer-links">
+                <h3>Get In Touch</h3>
+                <a href="Aangan5.html">Contact Us</a>
+                <a href="#enquiry">Property Enquiry</a>
+                <a href="mailto:hello@aangan.com">hello@aangan.com</a>
+            </div>
+
+        </div>
+
+        <div class="copyright">
+            © 2026 AANGAN Real Estate. All Rights Reserved.
+        </div>
+    </div>
+</footer>
+
+<div class="modal" id="imageModal" onclick="closeImage()">
+    <button class="modal-close" aria-label="Close image">×</button>
+    <img id="modalImage" src="" alt="Property gallery image">
+</div>
+
+<script>
+function toggleMenu() {
+    document.getElementById("navLinks").classList.toggle("show");
+}
+
+function openImage(image) {
+    document.getElementById("modalImage").src = image.src;
+    document.getElementById("imageModal").style.display = "flex";
+}
+
+function closeImage() {
+    document.getElementById("imageModal").style.display = "none";
+}
+
+document.getElementById("enquiryForm").addEventListener("submit", function(event) {
+    event.preventDefault();
+
+    const name = document.getElementById("name").value.trim();
+
+    alert("Thank you, " + name + "! Your enquiry has been received.");
+
+    this.reset();
+});
+
+document.addEventListener("keydown", function(event) {
+    if (event.key === "Escape") {
+        closeImage();
+    }
+});
+</script>
+
+</body>
+</html>

@@ -1,0 +1,636 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Experiences | RAJVILAS</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+<style>
+:root {
+  --dark: #242124;
+  --wine: #642F3A;
+  --rose: #B88A79;
+  --blush: #E9DDD7;
+  --cream: #F7F2ED;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: var(--cream);
+  color: var(--dark);
+  font-family: 'DM Sans', sans-serif;
+}
+
+h1,h2,h3,h4 {
+  font-family: 'Cormorant Garamond', serif;
+}
+
+/* NAVBAR */
+.navbar {
+  background: var(--dark);
+  padding: 17px 0;
+}
+
+.navbar-brand {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 31px;
+  letter-spacing: 4px;
+  color: white !important;
+}
+
+.nav-link {
+  color: #eee !important;
+  font-size: 12px;
+  letter-spacing: 1.5px;
+  margin-left: 20px;
+}
+
+.nav-link:hover,
+.nav-link.active {
+  color: var(--rose) !important;
+}
+
+.book-btn {
+  display: inline-block;
+  background: var(--rose);
+  color: white;
+  padding: 12px 23px;
+  text-decoration: none;
+  font-size: 11px;
+  letter-spacing: 1.5px;
+  border: 1px solid var(--rose);
+  transition: .3s;
+}
+
+.book-btn:hover {
+  background: var(--wine);
+  border-color: var(--wine);
+  color: white;
+}
+
+/* HERO */
+.hero {
+  min-height: 540px;
+  background:
+    linear-gradient(rgba(25,18,19,.48),rgba(25,18,19,.58)),
+    url('https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=2000&q=85');
+  background-position: center;
+  background-size: cover;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  color: white;
+}
+
+.hero-content {
+  max-width: 750px;
+  padding: 25px;
+}
+
+.small-heading {
+  color: var(--rose);
+  font-size: 11px;
+  letter-spacing: 4px;
+  font-weight: 600;
+}
+
+.hero h1 {
+  font-size: clamp(50px,7vw,82px);
+  margin: 15px 0;
+}
+
+.hero p {
+  font-size: 14px;
+  color: #eee;
+  line-height: 1.9;
+}
+
+/* INTRO */
+.section-space {
+  padding: 85px 0;
+}
+
+.section-title {
+  font-size: 49px;
+  margin: 12px 0;
+}
+
+.section-description {
+  color: #777;
+  font-size: 14px;
+  line-height: 1.9;
+  max-width: 650px;
+  margin: auto;
+}
+
+/* EXPERIENCE CARDS */
+.experience-card {
+  background: white;
+  height: 100%;
+  transition: .35s;
+}
+
+.experience-card:hover {
+  transform: translateY(-7px);
+  box-shadow: 0 15px 40px rgba(0,0,0,.09);
+}
+
+.experience-image {
+  height: 300px;
+  overflow: hidden;
+}
+
+.experience-image img {
+  height: 100%;
+  width: 100%;
+  object-fit: cover;
+  transition: .5s;
+}
+
+.experience-card:hover img {
+  transform: scale(1.06);
+}
+
+.experience-content {
+  padding: 28px;
+}
+
+.experience-content h3 {
+  font-size: 31px;
+  margin: 12px 0;
+}
+
+.experience-content p {
+  color: #777;
+  font-size: 13px;
+  line-height: 1.9;
+}
+
+.experience-link {
+  display: inline-block;
+  color: var(--wine);
+  text-decoration: none;
+  font-size: 11px;
+  letter-spacing: 1.5px;
+  border-bottom: 1px solid var(--rose);
+  padding-bottom: 5px;
+  margin-top: 10px;
+}
+
+/* FEATURE SECTION */
+.feature-section {
+  background: var(--dark);
+  color: white;
+}
+
+.feature-section .section-title {
+  color: white;
+}
+
+.feature-text {
+  color: #bbb;
+  font-size: 14px;
+  line-height: 2;
+}
+
+.feature-image {
+  width: 100%;
+  height: 440px;
+  object-fit: cover;
+}
+
+.feature-point {
+  display: flex;
+  gap: 15px;
+  margin-top: 25px;
+}
+
+.feature-point i {
+  color: var(--rose);
+  font-size: 20px;
+  margin-top: 5px;
+}
+
+.feature-point h4 {
+  font-size: 23px;
+  margin-bottom: 3px;
+}
+
+.feature-point p {
+  font-size: 12px;
+  color: #aaa;
+}
+
+/* CULTURE */
+.culture-image {
+  width: 100%;
+  height: 460px;
+  object-fit: cover;
+}
+
+.culture-text {
+  padding: 35px 30px;
+}
+
+.culture-text p {
+  color: #777;
+  font-size: 14px;
+  line-height: 2;
+}
+
+/* CTA */
+.cta {
+  background: var(--blush);
+  padding: 85px 20px;
+  text-align: center;
+}
+
+.cta h2 {
+  font-size: 48px;
+  margin: 15px 0;
+}
+
+.cta p {
+  color: #777;
+  font-size: 14px;
+  margin-bottom: 25px;
+}
+
+/* FOOTER */
+footer {
+  background: var(--dark);
+  color: white;
+  padding: 55px 0 20px;
+}
+
+.footer-brand {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 35px;
+  letter-spacing: 4px;
+}
+
+footer p {
+  color: #aaa;
+  font-size: 12px;
+  line-height: 1.9;
+}
+
+footer a {
+  color: #ccc;
+  text-decoration: none;
+  display: block;
+  font-size: 12px;
+  margin-bottom: 12px;
+}
+
+footer a:hover {
+  color: var(--rose);
+}
+
+.footer-bottom {
+  border-top: 1px solid #444;
+  margin-top: 35px;
+  padding-top: 20px;
+  color: #aaa;
+  font-size: 11px;
+}
+
+@media(max-width:768px) {
+  .hero { min-height: 430px; }
+  .section-space { padding: 60px 0; }
+  .section-title { font-size: 39px; }
+  .experience-image { height: 250px; }
+  .feature-image,.culture-image { height: 320px; }
+  .nav-link { margin-left: 0; padding: 12px 0; }
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg navbar-dark sticky-top">
+<div class="container">
+
+<a class="navbar-brand" href="index.html">RAJVILAS</a>
+
+<button class="navbar-toggler" type="button"
+data-bs-toggle="collapse" data-bs-target="#mainNav">
+<span class="navbar-toggler-icon"></span>
+</button>
+
+<div class="collapse navbar-collapse" id="mainNav">
+<ul class="navbar-nav ms-auto align-items-lg-center">
+
+<li class="nav-item">
+<a class="nav-link" href="Rajvilas1.html">HOME</a>
+</li>
+
+<li class="nav-item">
+<a class="nav-link" href="Rajvilas2.html">ROOMS & SUITES</a>
+</li>
+
+<li class="nav-item">
+<a class="nav-link active" href="experiences.html">EXPERIENCES</a>
+</li>
+
+<li class="nav-item">
+<a class="nav-link" href="Rajvilas4.html">CONTACT</a>
+</li>
+
+<li class="nav-item ms-lg-4 mt-3 mt-lg-0">
+<a href="contact.html" class="book-btn">BOOK YOUR STAY</a>
+</li>
+
+</ul>
+</div>
+</div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+<div class="hero-content">
+<div class="small-heading">THE ART OF ROYAL LIVING</div>
+<h1>Beyond Just A Stay</h1>
+<p>
+Discover unforgettable moments through royal dining,
+relaxing wellness rituals and timeless Indian traditions.
+</p>
+<a href="#experiences" class="book-btn mt-3">DISCOVER EXPERIENCES</a>
+</div>
+</section>
+
+<!-- INTRO -->
+<section class="section-space text-center">
+<div class="container">
+<div class="small-heading">EXPERIENCE RAJVILAS</div>
+<h2 class="section-title">Moments Made Royal</h2>
+<p class="section-description">
+At Rajvilas, every moment is designed to be special.
+From peaceful mornings to memorable evenings,
+discover experiences that celebrate the beauty of royal hospitality.
+</p>
+</div>
+</section>
+
+<!-- EXPERIENCE CARDS -->
+<section class="pb-5" id="experiences">
+<div class="container">
+<div class="row g-4">
+
+<div class="col-lg-4 col-md-6">
+<div class="experience-card">
+<div class="experience-image">
+<img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=900&q=85" alt="Royal Dining">
+</div>
+<div class="experience-content">
+<div class="small-heading">01 / FINE DINING</div>
+<h3>Royal Dining</h3>
+<p>
+Savour exquisite Indian flavours and carefully
+crafted dishes in an elegant dining atmosphere.
+</p>
+<a href="contact.html" class="experience-link">DISCOVER MORE →</a>
+</div>
+</div>
+</div>
+
+<div class="col-lg-4 col-md-6">
+<div class="experience-card">
+<div class="experience-image">
+<img src="https://images.unsplash.com/photo-1540555700478-4be289fbecef?auto=format&fit=crop&w=900&q=85" alt="Spa and Wellness">
+</div>
+<div class="experience-content">
+<div class="small-heading">02 / WELLNESS</div>
+<h3>Spa & Wellness</h3>
+<p>
+Relax your mind and restore your energy
+with peaceful wellness and spa experiences.
+</p>
+<a href="contact.html" class="experience-link">DISCOVER MORE →</a>
+</div>
+</div>
+</div>
+
+<div class="col-lg-4 col-md-6">
+<div class="experience-card">
+<div class="experience-image">
+<img src="https://images.unsplash.com/photo-1576013551627-0cc20b96c2a7?auto=format&fit=crop&w=900&q=85" alt="Swimming Pool">
+</div>
+<div class="experience-content">
+<div class="small-heading">03 / LEISURE</div>
+<h3>Royal Pool</h3>
+<p>
+Enjoy a refreshing escape beside beautiful
+surroundings and a calm, relaxing atmosphere.
+</p>
+<a href="contact.html" class="experience-link">DISCOVER MORE →</a>
+</div>
+</div>
+</div>
+
+<div class="col-lg-4 col-md-6">
+<div class="experience-card">
+<div class="experience-image">
+<img src="https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=900&q=85" alt="Indian Heritage">
+</div>
+<div class="experience-content">
+<div class="small-heading">04 / HERITAGE</div>
+<h3>Cultural Heritage</h3>
+<p>
+Explore the richness of Indian art, architecture
+and traditions through curated experiences.
+</p>
+<a href="contact.html" class="experience-link">DISCOVER MORE →</a>
+</div>
+</div>
+</div>
+
+<div class="col-lg-4 col-md-6">
+<div class="experience-card">
+<div class="experience-image">
+<img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=900&q=85" alt="Private Dining">
+</div>
+<div class="experience-content">
+<div class="small-heading">05 / SPECIAL MOMENTS</div>
+<h3>Private Dining</h3>
+<p>
+Celebrate meaningful occasions with a
+beautifully arranged and intimate dining experience.
+</p>
+<a href="contact.html" class="experience-link">DISCOVER MORE →</a>
+</div>
+</div>
+</div>
+
+<div class="col-lg-4 col-md-6">
+<div class="experience-card">
+<div class="experience-image">
+<img src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=900&q=85" alt="Royal Hospitality">
+</div>
+<div class="experience-content">
+<div class="small-heading">06 / HOSPITALITY</div>
+<h3>Royal Hospitality</h3>
+<p>
+Experience thoughtful service and warm
+Indian hospitality throughout your stay.
+</p>
+<a href="contact.html" class="experience-link">DISCOVER MORE →</a>
+</div>
+</div>
+</div>
+
+</div>
+</div>
+</section>
+
+<!-- WELLNESS FEATURE -->
+<section class="feature-section section-space">
+<div class="container">
+<div class="row align-items-center g-5">
+
+<div class="col-lg-6">
+<img class="feature-image"
+src="https://images.unsplash.com/photo-1540555700478-4be289fbecef?auto=format&fit=crop&w=1200&q=85"
+alt="Luxury wellness spa">
+</div>
+
+<div class="col-lg-6">
+<div class="small-heading">A MOMENT OF TRANQUILLITY</div>
+<h2 class="section-title">Restore. Relax. Reconnect.</h2>
+
+<p class="feature-text">
+Step away from the everyday and discover a peaceful
+space dedicated to your well-being. Let every moment
+bring you closer to balance and relaxation.
+</p>
+
+<div class="feature-point">
+<i class="fa-solid fa-spa"></i>
+<div>
+<h4>Relaxing Therapies</h4>
+<p>Thoughtfully curated wellness rituals.</p>
+</div>
+</div>
+
+<div class="feature-point">
+<i class="fa-solid fa-leaf"></i>
+<div>
+<h4>Peaceful Surroundings</h4>
+<p>A calm atmosphere to refresh your senses.</p>
+</div>
+</div>
+
+<div class="feature-point">
+<i class="fa-solid fa-heart"></i>
+<div>
+<h4>Personal Care</h4>
+<p>Comfort and care in every detail.</p>
+</div>
+</div>
+
+<a href="contact.html" class="book-btn mt-3">PLAN YOUR EXPERIENCE</a>
+</div>
+
+</div>
+</div>
+</section>
+
+<!-- CULTURE SECTION -->
+<section class="section-space">
+<div class="container">
+<div class="row align-items-center g-4">
+
+<div class="col-lg-6">
+<div class="culture-text">
+<div class="small-heading">ROOTED IN TRADITION</div>
+<h2 class="section-title">A Celebration Of Indian Heritage</h2>
+<p>
+India's royal heritage lives through its art,
+craftsmanship, architecture and traditions.
+At Rajvilas, we celebrate these beautiful details
+and bring them into every guest experience.
+</p>
+<a href="contact.html" class="book-btn mt-3">EXPERIENCE RAJVILAS</a>
+</div>
+</div>
+
+<div class="col-lg-6">
+<img class="culture-image"
+src="https://images.unsplash.com/photo-1599661046827-dacff0c0f09a?auto=format&fit=crop&w=1200&q=85"
+alt="Indian royal architecture">
+</div>
+
+</div>
+</div>
+</section>
+
+<!-- CTA -->
+<section class="cta">
+<div class="container">
+<div class="small-heading">YOUR STORY BEGINS HERE</div>
+<h2>Make Every Moment Memorable</h2>
+<p>
+Discover the experiences waiting for you at Rajvilas.
+</p>
+<a href="contact.html" class="book-btn">BOOK YOUR STAY</a>
+</div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+<div class="container">
+<div class="row g-4">
+
+<div class="col-lg-4">
+<div class="footer-brand">RAJVILAS</div>
+<p class="mt-3">
+The art of royal living. Experience timeless
+Indian hospitality with modern luxury.
+</p>
+</div>
+
+<div class="col-lg-2 col-6">
+<h5 class="mb-3">EXPLORE</h5>
+<a href="index.html">Home</a>
+<a href="room.html">Rooms & Suites</a>
+<a href="experiences.html">Experiences</a>
+<a href="contact.html">Contact</a>
+</div>
+
+<div class="col-lg-3 col-6">
+<h5 class="mb-3">CONTACT</h5>
+<p>Jaipur, Rajasthan, India</p>
+<p>+91 98765 43210</p>
+<p>hello@rajvilas.com</p>
+</div>
+
+<div class="col-lg-3">
+<h5 class="mb-3">FOLLOW US</h5>
+<a href="#"><i class="fa-brands fa-instagram me-2"></i>Instagram</a>
+<a href="#"><i class="fa-brands fa-facebook me-2"></i>Facebook</a>
+<a href="#"><i class="fa-brands fa-pinterest me-2"></i>Pinterest</a>
+</div>
+
+</div>
+
+<div class="footer-bottom text-center">
+© 2026 RAJVILAS. ALL RIGHTS RESERVED.
+</div>
+</div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

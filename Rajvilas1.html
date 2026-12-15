@@ -1,0 +1,1151 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RAJVILAS | Royal Heritage Hotel</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+<style>
+:root {
+    --dark: #242124;
+    --wine: #642F3A;
+    --rose: #B88A79;
+    --blush: #E9DDD7;
+    --cream: #F7F2ED;
+    --serif: 'Cormorant Garamond', serif;
+    --sans: 'DM Sans', sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+    margin: 0;
+    font-family: var(--sans);
+    background: var(--cream);
+    color: var(--dark);
+    overflow-x: hidden;
+}
+
+.serif { font-family: var(--serif); }
+
+.eyebrow {
+    color: var(--rose);
+    font-size: 11px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    font-weight: 600;
+}
+
+.section-title {
+    font: 500 clamp(45px, 6vw, 75px)/.95 var(--serif);
+}
+
+.section-pad { padding: 110px 0; }
+
+.section-copy {
+    color: #817772;
+    font-size: 14px;
+    line-height: 1.9;
+    max-width: 510px;
+}
+
+.btn-raj {
+    display: inline-flex;
+    align-items: center;
+    gap: 18px;
+    padding: 16px 25px;
+    background: var(--wine);
+    color: white;
+    border: 1px solid var(--wine);
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    transition: .3s;
+}
+
+.btn-raj:hover {
+    background: var(--dark);
+    color: white;
+    transform: translateY(-3px);
+}
+
+/* NAVBAR */
+
+.navbar {
+    padding: 22px 0;
+    transition: .3s;
+}
+
+.navbar.scrolled {
+    background: rgba(36,33,36,.97);
+    padding: 12px 0;
+}
+
+.brand {
+    font: 600 30px var(--serif);
+    letter-spacing: 5px;
+    color: white !important;
+}
+
+.brand small {
+    display: block;
+    text-align: center;
+    color: var(--rose);
+    font: 9px var(--sans);
+    letter-spacing: 4px;
+    margin-top: 3px;
+}
+
+.navbar .nav-link {
+    color: white !important;
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin: 0 10px;
+}
+
+.navbar-toggler {
+    border: 1px solid #ffffff80;
+}
+
+.navbar-toggler-icon { filter: invert(1); }
+
+/* HERO */
+
+.hero {
+    min-height: 750px;
+    height: 100vh;
+    position: relative;
+    display: flex;
+    align-items: center;
+    color: white;
+    background:
+    linear-gradient(90deg, rgba(20,17,19,.78), rgba(20,17,19,.25)),
+    url('https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=2200&q=90')
+    center/cover;
+}
+
+.hero-content { padding-top: 60px; }
+
+.hero-kicker {
+    color: #e4c6b8;
+    font-size: 11px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+}
+
+.hero h1 {
+    font: 500 clamp(75px, 11vw, 145px)/.8 var(--serif);
+    margin: 35px 0;
+    letter-spacing: -4px;
+}
+
+.hero h1 span {
+    display: block;
+    font-style: italic;
+    color: #e5c8ba;
+    margin-left: 80px;
+}
+
+.hero p {
+    max-width: 430px;
+    color: #eee3de;
+    font-size: 14px;
+    line-height: 1.9;
+    margin-bottom: 35px;
+}
+
+.hero-bottom {
+    position: absolute;
+    bottom: 35px;
+    width: 100%;
+    font-size: 11px;
+    letter-spacing: 2px;
+}
+
+/* INTRO */
+
+.intro { background: var(--cream); }
+
+.intro-image {
+    width: 100%;
+    height: 570px;
+    object-fit: cover;
+}
+
+.intro-copy { padding-left: 35px; }
+
+.intro-copy .section-title { margin: 25px 0; }
+
+.signature {
+    font: italic 30px var(--serif);
+    color: var(--wine);
+    margin-top: 25px;
+}
+
+/* STATS */
+
+.stats {
+    background: var(--dark);
+    padding: 45px 0;
+    color: white;
+}
+
+.stat {
+    text-align: center;
+    border-right: 1px solid #ffffff25;
+}
+
+.stat:last-child { border: 0; }
+
+.stat strong {
+    font: 45px var(--serif);
+    color: var(--rose);
+}
+
+.stat span {
+    display: block;
+    color: #c9bfbb;
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+/* ROOMS */
+
+.rooms { background: #eee5df; }
+
+.room-card {
+    background: #fffdfb;
+    height: 100%;
+    transition: .4s;
+}
+
+.room-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 20px 40px #30232a18;
+}
+
+.room-img-wrap {
+    height: 280px;
+    overflow: hidden;
+    position: relative;
+}
+
+.room-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: .6s;
+}
+
+.room-card:hover .room-img { transform: scale(1.06); }
+
+.room-tag {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    background: var(--wine);
+    color: white;
+    padding: 9px 13px;
+    font-size: 9px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+.room-info { padding: 25px; }
+
+.room-info h3 {
+    font: 500 33px var(--serif);
+}
+
+.room-info p {
+    color: #817772;
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+.room-meta {
+    display: flex;
+    gap: 20px;
+    padding: 15px 0;
+    border-top: 1px solid #e9dfd9;
+    border-bottom: 1px solid #e9dfd9;
+    font-size: 10px;
+    color: #756a66;
+}
+
+.room-meta i {
+    color: var(--rose);
+    margin-right: 5px;
+}
+
+.room-foot {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 20px;
+}
+
+.room-price {
+    font: 27px var(--serif);
+    color: var(--wine);
+}
+
+.room-price small {
+    font: 10px var(--sans);
+    color: #948984;
+}
+
+.text-link {
+    font-size: 10px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--wine);
+    font-weight: 600;
+}
+
+/* EXPERIENCES */
+
+.experience {
+    background: var(--dark);
+    color: white;
+}
+
+.experience .section-copy { color: #bdb2ad; }
+
+.experience-image {
+    width: 100%;
+    height: 600px;
+    object-fit: cover;
+}
+
+.experience-item {
+    display: flex;
+    gap: 20px;
+    padding: 22px 0;
+    border-bottom: 1px solid #ffffff25;
+}
+
+.experience-item .number {
+    font: italic 22px var(--serif);
+    color: var(--rose);
+}
+
+.experience-item h4 {
+    font: 26px var(--serif);
+    margin: 0 0 6px;
+}
+
+.experience-item p {
+    color: #aaa09c;
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+/* GALLERY */
+
+.gallery-grid {
+    display: grid;
+    grid-template-columns: 1.15fr .85fr 1fr;
+    grid-template-rows: 240px 240px;
+    gap: 13px;
+    margin-top: 45px;
+}
+
+.gallery-grid a {
+    overflow: hidden;
+    position: relative;
+}
+
+.gallery-grid a:first-child { grid-row: span 2; }
+
+.gallery-grid a:nth-child(4) { grid-column: 2/4; }
+
+.gallery-grid img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: .6s;
+}
+
+.gallery-grid a:hover img { transform: scale(1.07); }
+
+.gallery-grid span {
+    position: absolute;
+    bottom: 15px;
+    left: 20px;
+    color: white;
+    font: italic 22px var(--serif);
+}
+
+/* QUOTE */
+
+.quote {
+    padding: 110px 0;
+    background:
+    linear-gradient(#2a2023c9,#2a2023c9),
+    url('https://images.unsplash.com/photo-1611892440504-42a792e24d32?auto=format&fit=crop&w=1800&q=85') center/cover;
+    text-align: center;
+    color: white;
+}
+
+.quote-mark {
+    font: 80px var(--serif);
+    color: var(--rose);
+}
+
+.quote blockquote {
+    font: italic 500 clamp(35px,5vw,60px)/1.1 var(--serif);
+    max-width: 900px;
+    margin: 25px auto;
+}
+
+/* BOOKING */
+
+.booking { background: var(--blush); }
+
+.booking-panel {
+    background: white;
+    padding: 45px;
+    box-shadow: 0 20px 60px #3c2a2c0d;
+}
+
+.form-label {
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    font-weight: 600;
+}
+
+.form-control, .form-select {
+    border: 0;
+    border-bottom: 1px solid #d9ccc5;
+    border-radius: 0;
+    padding: 12px 0;
+}
+
+.form-control:focus, .form-select:focus {
+    box-shadow: none;
+    border-color: var(--wine);
+}
+
+/* FOOTER */
+
+footer {
+    background: var(--dark);
+    color: white;
+    padding: 75px 0 25px;
+}
+
+.footer-brand {
+    font: 600 40px var(--serif);
+    letter-spacing: 5px;
+}
+
+.footer-brand small {
+    display: block;
+    color: var(--rose);
+    font: 10px var(--sans);
+    letter-spacing: 4px;
+}
+
+footer p {
+    color: #aaa09c;
+    font-size: 12px;
+    line-height: 1.9;
+}
+
+.footer-heading {
+    font-size: 11px;
+    letter-spacing: 2px;
+    color: var(--rose);
+    margin-bottom: 22px;
+}
+
+.footer-links a {
+    display: block;
+    color: #c7bdb8;
+    font-size: 12px;
+    margin-bottom: 14px;
+}
+
+.footer-links a:hover { color: white; }
+
+.socials a {
+    display: inline-grid;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    border: 1px solid #ffffff40;
+    border-radius: 50%;
+    margin-right: 7px;
+    color: white;
+}
+
+.copyright {
+    border-top: 1px solid #ffffff20;
+    margin-top: 50px;
+    padding-top: 20px;
+    color: #918783;
+    font-size: 10px;
+}
+
+/* ANIMATION */
+
+.reveal {
+    opacity: 0;
+    transform: translateY(25px);
+    transition: .8s;
+}
+
+.reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+@media(max-width:991px) {
+    .navbar { background: var(--dark); }
+    .navbar-collapse { padding: 20px 0; }
+    .intro-copy { padding: 40px 0 0; }
+    .experience-image { height: 430px; }
+}
+
+@media(max-width:767px) {
+    .hero { min-height: 700px; }
+    .hero h1 { font-size: 75px; }
+    .hero h1 span { margin-left: 10px; }
+    .section-pad { padding: 75px 0; }
+    .intro-image { height: 400px; }
+    .stat { border: 0; margin: 12px 0; }
+    .experience-image { height: 330px; }
+    .gallery-grid {
+        grid-template-columns: 1fr 1fr;
+        grid-template-rows: 190px 190px 190px;
+    }
+    .gallery-grid a:first-child { grid-row: auto; }
+    .gallery-grid a:nth-child(4) { grid-column: auto; }
+    .gallery-grid a:last-child { grid-column: 1/3; }
+    .booking-panel { padding: 25px 20px; }
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+
+<nav class="navbar navbar-expand-lg fixed-top" id="mainNav">
+<div class="container">
+
+<a class="navbar-brand brand" href="#home">
+RAJVILAS
+<small>ROYAL HERITAGE</small>
+</a>
+
+<button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+<span class="navbar-toggler-icon"></span>
+</button>
+
+<div class="collapse navbar-collapse" id="navMenu">
+<ul class="navbar-nav ms-auto align-items-lg-center">
+
+<li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+<li class="nav-item"><a class="nav-link" href="#story">Our Story</a></li>
+<li class="nav-item"><a class="nav-link" href="Rajvilas2.html">Suites</a></li>
+<li class="nav-item"><a class="nav-link" href="Rajvilas3.html">Experiences</a></li>
+<li class="nav-item"><a class="nav-link" href="Rajvilas4.html">Contact</a></li>
+<li class="nav-item"><a class="nav-link" href="#gallery">Gallery</a></li>
+
+<li class="nav-item ms-lg-3">
+<a href="#booking" class="btn-raj">Book Your Stay <i class="fa-solid fa-arrow-right"></i></a>
+</li>
+
+</ul>
+</div>
+</div>
+</nav>
+
+<!-- HERO -->
+
+<header class="hero" id="home">
+<div class="container hero-content">
+
+<div class="hero-kicker">A Royal Escape in the Heart of India</div>
+
+<h1>
+The art of
+<span>royal living.</span>
+</h1>
+
+<p>
+Where timeless Indian heritage meets considered luxury.
+Discover a stay shaped by warmth, wonder and the quiet beauty
+of royal hospitality.
+</p>
+
+<a href="#rooms" class="btn-raj">
+Explore The Residence
+<i class="fa-solid fa-arrow-right"></i>
+</a>
+
+</div>
+
+<div class="hero-bottom">
+<div class="container d-flex justify-content-between">
+<span><i class="fa-solid fa-arrow-down me-2"></i> Scroll to discover</span>
+<span>01 / 04</span>
+</div>
+</div>
+</header>
+
+<!-- ABOUT -->
+
+<section class="intro section-pad" id="story">
+<div class="container">
+<div class="row align-items-center g-5">
+
+<div class="col-lg-6 reveal">
+<img class="intro-image"
+src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1200&q=85"
+alt="Luxury hotel interior">
+</div>
+
+<div class="col-lg-6 reveal">
+<div class="intro-copy">
+
+<div class="eyebrow">The RAJVILAS Story</div>
+
+<h2 class="section-title">
+A legacy woven<br>with <em>grace.</em>
+</h2>
+
+<p class="section-copy">
+Inspired by India's rich palace culture, RAJVILAS brings
+together thoughtful design, heartfelt service and a deep
+appreciation for the details that make a journey unforgettable.
+</p>
+
+<p class="section-copy">
+From the first welcome to the final farewell, every moment
+is an invitation to slow down and experience hospitality
+with a royal soul.
+</p>
+
+<div class="signature">The Rajvilas Experience</div>
+
+<a href="#experiences" class="text-link d-inline-block mt-4">
+Discover Our Philosophy <i class="fa-solid fa-arrow-right"></i>
+</a>
+
+</div>
+</div>
+
+</div>
+</div>
+</section>
+
+<!-- STATS -->
+
+<section class="stats">
+<div class="container">
+<div class="row">
+
+<div class="col-6 col-lg-3 stat">
+<strong>25+</strong>
+<span>Years of Hospitality</span>
+</div>
+
+<div class="col-6 col-lg-3 stat">
+<strong>42</strong>
+<span>Curated Suites</span>
+</div>
+
+<div class="col-6 col-lg-3 stat">
+<strong>12</strong>
+<span>Signature Experiences</span>
+</div>
+
+<div class="col-6 col-lg-3 stat">
+<strong>5★</strong>
+<span>Thoughtful Luxury</span>
+</div>
+
+</div>
+</div>
+</section>
+
+<!-- ROOMS -->
+
+<section class="rooms section-pad" id="rooms">
+<div class="container">
+
+<div class="row align-items-end mb-5">
+<div class="col-lg-7 reveal">
+<div class="eyebrow">Stay in Splendour</div>
+<h2 class="section-title mt-3">
+Suites made for<br><em>slow moments.</em>
+</h2>
+</div>
+
+<div class="col-lg-5 reveal">
+<p class="section-copy">
+Every room is a private retreat, thoughtfully layered with
+refined comforts, warm textures and a sense of place.
+</p>
+</div>
+</div>
+
+<div class="row g-4">
+
+<div class="col-md-6 col-lg-4 reveal">
+<div class="room-card">
+
+<div class="room-img-wrap">
+<img class="room-img"
+src="https://images.unsplash.com/photo-1611892440504-42a792e24d32?auto=format&fit=crop&w=900&q=85"
+alt="Deluxe room">
+<span class="room-tag">Elegant Comfort</span>
+</div>
+
+<div class="room-info">
+<h3>Deluxe Room</h3>
+<p>A serene sanctuary with graceful interiors and all the comforts of a refined retreat.</p>
+
+<div class="room-meta">
+<span><i class="fa-solid fa-bed"></i> King Bed</span>
+<span><i class="fa-solid fa-maximize"></i> 420 sq. ft.</span>
+</div>
+
+<div class="room-foot">
+<div class="room-price">₹8,500 <small>/ night*</small></div>
+<a href="#booking" class="text-link">Enquire →</a>
+</div>
+</div>
+
+</div>
+</div>
+
+<div class="col-md-6 col-lg-4 reveal">
+<div class="room-card">
+
+<div class="room-img-wrap">
+<img class="room-img"
+src="https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?auto=format&fit=crop&w=900&q=85"
+alt="Royal suite">
+<span class="room-tag">Guest Favourite</span>
+</div>
+
+<div class="room-info">
+<h3>Royal Suite</h3>
+<p>Generous living spaces, distinctive details and a private world of effortless elegance.</p>
+
+<div class="room-meta">
+<span><i class="fa-solid fa-bed"></i> King Bed</span>
+<span><i class="fa-solid fa-maximize"></i> 680 sq. ft.</span>
+</div>
+
+<div class="room-foot">
+<div class="room-price">₹14,500 <small>/ night*</small></div>
+<a href="#booking" class="text-link">Enquire →</a>
+</div>
+</div>
+
+</div>
+</div>
+
+<div class="col-md-6 col-lg-4 reveal">
+<div class="room-card">
+
+<div class="room-img-wrap">
+<img class="room-img"
+src="https://images.unsplash.com/photo-1613977257363-707ba9348227?auto=format&fit=crop&w=900&q=85"
+alt="Presidential suite">
+<span class="room-tag">Finest Retreat</span>
+</div>
+
+<div class="room-info">
+<h3>Presidential Suite</h3>
+<p>An exceptional escape with expansive comfort and a distinctly personal sense of luxury.</p>
+
+<div class="room-meta">
+<span><i class="fa-solid fa-bed"></i> King Bed</span>
+<span><i class="fa-solid fa-maximize"></i> 980 sq. ft.</span>
+</div>
+
+<div class="room-foot">
+<div class="room-price">₹24,000 <small>/ night*</small></div>
+<a href="#booking" class="text-link">Enquire →</a>
+</div>
+</div>
+
+</div>
+</div>
+
+</div>
+
+<p class="text-end mt-3" style="font-size:10px;color:#817772">
+*Illustrative portfolio pricing. Taxes extra.
+</p>
+
+</div>
+</section>
+
+<!-- EXPERIENCES -->
+
+<section class="experience section-pad" id="experiences">
+<div class="container">
+<div class="row align-items-center g-5">
+
+<div class="col-lg-6 order-lg-2 reveal">
+<img class="experience-image"
+src="https://images.unsplash.com/photo-1600210492493-0946911123ea?auto=format&fit=crop&w=1200&q=85"
+alt="Luxury hotel lounge">
+</div>
+
+<div class="col-lg-6 order-lg-1 reveal">
+
+<div class="eyebrow">Beyond the Expected</div>
+
+<h2 class="section-title mt-3">
+Moments that<br><em>become memories.</em>
+</h2>
+
+<p class="section-copy mt-4">
+A stay at RAJVILAS is more than a room. It is a collection
+of thoughtful experiences, each designed to bring you
+closer to the spirit of Indian hospitality.
+</p>
+
+<div class="experience-item">
+<div class="number">01</div>
+<div>
+<h4>Wellness & Repose</h4>
+<p>Restore your rhythm with calming rituals and moments of stillness.</p>
+</div>
+</div>
+
+<div class="experience-item">
+<div class="number">02</div>
+<div>
+<h4>Dining with Heritage</h4>
+<p>Discover thoughtful flavours inspired by India's rich culinary traditions.</p>
+</div>
+</div>
+
+<div class="experience-item">
+<div class="number">03</div>
+<div>
+<h4>Celebrations & Events</h4>
+<p>Mark life's special occasions in a setting made to be remembered.</p>
+</div>
+</div>
+
+</div>
+</div>
+</div>
+</section>
+
+<!-- GALLERY -->
+
+<section class="gallery section-pad" id="gallery">
+<div class="container">
+
+<div class="text-center reveal">
+<div class="eyebrow">A Glimpse of RAJVILAS</div>
+<h2 class="section-title mt-3">
+Beauty in every <em>detail.</em>
+</h2>
+<p class="section-copy mx-auto mt-3">
+Explore the spaces, textures and little moments that make our world distinct.
+</p>
+</div>
+
+<div class="gallery-grid reveal">
+
+<a href="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1600&q=90" target="_blank">
+<img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=900&q=85" alt="Hotel residence">
+<span>The Residence</span>
+</a>
+
+<a href="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1600&q=90" target="_blank">
+<img src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=900&q=85" alt="Luxury interior">
+<span>Quiet Luxury</span>
+</a>
+
+<a href="https://images.unsplash.com/photo-1571896349842-33c89424de2d?auto=format&fit=crop&w=1600&q=90" target="_blank">
+<img src="https://images.unsplash.com/photo-1571896349842-33c89424de2d?auto=format&fit=crop&w=900&q=85" alt="Pool">
+<span>Poolside Calm</span>
+</a>
+
+<a href="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=1600&q=90" target="_blank">
+<img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=1200&q=85" alt="Fine dining">
+<span>Dining with Distinction</span>
+</a>
+
+</div>
+</div>
+</section>
+
+<!-- QUOTE -->
+
+<section class="quote">
+<div class="container reveal">
+
+<div class="quote-mark">“</div>
+
+<blockquote>
+Luxury is not simply what you see.
+It is how beautifully you are made to feel.
+</blockquote>
+
+<div class="eyebrow">The RAJVILAS Philosophy</div>
+
+</div>
+</section>
+
+<!-- BOOKING -->
+
+<section class="booking section-pad" id="booking">
+<div class="container">
+<div class="row align-items-center g-5">
+
+<div class="col-lg-5 reveal">
+
+<div class="eyebrow">Your Royal Escape Awaits</div>
+
+<h2 class="section-title mt-3">
+Make room for<br><em>something special.</em>
+</h2>
+
+<p class="section-copy mt-4">
+Tell us a little about your stay. Our reservations team
+will be delighted to help you plan a memorable visit.
+</p>
+
+<div class="mt-4">
+<div class="eyebrow">Reservations</div>
+<h3 class="serif">+91 98765 43210</h3>
+</div>
+
+</div>
+
+<div class="col-lg-7 reveal">
+<div class="booking-panel">
+
+<div class="eyebrow mb-2">Plan Your Visit</div>
+<h3 class="serif mb-4" style="font-size:38px">
+Request a reservation
+</h3>
+
+<form id="bookingForm">
+
+<div class="row g-4">
+
+<div class="col-md-6">
+<label class="form-label">Your Name</label>
+<input type="text" class="form-control" id="guestName" placeholder="Full name" required>
+</div>
+
+<div class="col-md-6">
+<label class="form-label">Email Address</label>
+<input type="email" class="form-control" placeholder="you@example.com" required>
+</div>
+
+<div class="col-md-6">
+<label class="form-label">Check-in</label>
+<input type="date" class="form-control" id="checkIn" required>
+</div>
+
+<div class="col-md-6">
+<label class="form-label">Check-out</label>
+<input type="date" class="form-control" id="checkOut" required>
+</div>
+
+<div class="col-md-6">
+<label class="form-label">Guests</label>
+<select class="form-select">
+<option>1 Guest</option>
+<option selected>2 Guests</option>
+<option>3 Guests</option>
+<option>4 Guests</option>
+<option>5+ Guests</option>
+</select>
+</div>
+
+<div class="col-md-6">
+<label class="form-label">Preferred Suite</label>
+<select class="form-select">
+<option>Any Available Suite</option>
+<option>Deluxe Room</option>
+<option>Royal Suite</option>
+<option>Presidential Suite</option>
+</select>
+</div>
+
+<div class="col-12">
+<button type="submit" class="btn-raj w-100 justify-content-center">
+Send Reservation Request
+<i class="fa-solid fa-arrow-right"></i>
+</button>
+</div>
+
+</div>
+</form>
+
+<p class="mt-3 mb-0" style="font-size:10px;color:#817772">
+Portfolio demo form — no real booking is submitted.
+</p>
+
+</div>
+</div>
+
+</div>
+</div>
+</section>
+
+<!-- FOOTER -->
+
+<footer>
+<div class="container">
+<div class="row g-5">
+
+<div class="col-lg-4">
+<div class="footer-brand">
+RAJVILAS
+<small>ROYAL HERITAGE</small>
+</div>
+
+<p class="mt-4">
+An expression of timeless Indian hospitality, where every
+stay tells a story of grace, warmth and quiet luxury.
+</p>
+
+<div class="socials mt-4">
+<a href="#!" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+<a href="#!" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+<a href="#!" aria-label="Pinterest"><i class="fa-brands fa-pinterest-p"></i></a>
+</div>
+</div>
+
+<div class="col-6 col-lg-2 offset-lg-1">
+<div class="footer-heading">Explore</div>
+<div class="footer-links">
+<a href="#story">Our Story</a>
+<a href="#rooms">Suites</a>
+<a href="#experiences">Experiences</a>
+<a href="#gallery">Gallery</a>
+</div>
+</div>
+
+<div class="col-6 col-lg-2">
+<div class="footer-heading">Guest Services</div>
+<div class="footer-links">
+<a href="#booking">Reservations</a>
+<a href="#booking">Special Offers</a>
+<a href="#booking">Celebrations</a>
+<a href="#booking">Contact Us</a>
+</div>
+</div>
+
+<div class="col-lg-3">
+<div class="footer-heading">Find Us</div>
+<p><i class="fa-solid fa-location-dot me-2"></i>Jaipur, Rajasthan, India</p>
+<p><i class="fa-solid fa-envelope me-2"></i>stay@rajvilas.example</p>
+<p><i class="fa-solid fa-phone me-2"></i>+91 98765 43210</p>
+</div>
+
+</div>
+
+<div class="copyright d-flex flex-column flex-md-row justify-content-between gap-2">
+<span>© 2026 RAJVILAS. Portfolio Concept Website.</span>
+<span>Crafted with a sense of place & purpose.</span>
+</div>
+
+</div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+
+// Navbar background on scroll
+const navbar = document.getElementById("mainNav");
+
+window.addEventListener("scroll", function() {
+    navbar.classList.toggle("scrolled", window.scrollY > 40);
+});
+
+// Mobile menu close after clicking links
+document.querySelectorAll(".navbar .nav-link, .navbar .btn-raj").forEach(link => {
+    link.addEventListener("click", () => {
+        const menu = document.getElementById("navMenu");
+        if (menu.classList.contains("show")) {
+            bootstrap.Collapse.getOrCreateInstance(menu).hide();
+        }
+    });
+});
+
+// Scroll reveal animation
+const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+        if (entry.isIntersecting) {
+            entry.target.classList.add("visible");
+            observer.unobserve(entry.target);
+        }
+    });
+}, { threshold: 0.12 });
+
+document.querySelectorAll(".reveal").forEach(element => {
+    observer.observe(element);
+});
+
+// Booking form demo
+const form = document.getElementById("bookingForm");
+const checkIn = document.getElementById("checkIn");
+const checkOut = document.getElementById("checkOut");
+
+const today = new Date();
+const localDate = new Date(today.getTime() - today.getTimezoneOffset() * 60000)
+    .toISOString().split("T")[0];
+
+checkIn.min = localDate;
+checkOut.min = localDate;
+
+checkIn.addEventListener("change", () => {
+    checkOut.min = checkIn.value || localDate;
+    if (checkOut.value && checkOut.value <= checkIn.value) {
+        checkOut.value = "";
+    }
+});
+
+form.addEventListener("submit", function(event) {
+    event.preventDefault();
+
+    if (checkOut.value <= checkIn.value) {
+        alert("Please select a check-out date after check-in.");
+        return;
+    }
+
+    const name = document.getElementById("guestName").value;
+
+    alert("Thank you, " + name + "! This is a portfolio demo. No real booking has been sent.");
+
+    form.reset();
+    checkIn.min = localDate;
+    checkOut.min = localDate;
+});
+
+</script>
+
+</body>
+</html>

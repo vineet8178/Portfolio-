@@ -1,0 +1,1036 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rent Property | AANGAN</title>
+
+  <!-- Bootstrap -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --green: #123D32;
+      --ivory: #EDE9DF;
+      --charcoal: #252B29;
+      --gold: #B89B63;
+      --dark: #19231F;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: #fff;
+      color: var(--charcoal);
+    }
+
+    h1, h2, h3, h4 {
+      font-family: 'Playfair Display', serif;
+    }
+
+    /* NAVBAR */
+    .navbar {
+      background: var(--ivory);
+      padding: 15px 0;
+      box-shadow: 0 3px 15px rgba(0,0,0,0.05);
+    }
+
+    .logo-img {
+      width: 155px;
+      height: 55px;
+      object-fit: contain;
+    }
+
+    .navbar-nav .nav-link {
+      color: var(--charcoal);
+      font-size: 14px;
+      font-weight: 600;
+      margin: 0 12px;
+      transition: 0.3s;
+    }
+
+    .navbar-nav .nav-link:hover,
+    .navbar-nav .nav-link.active {
+      color: var(--gold);
+    }
+
+    .nav-contact {
+      background: var(--green);
+      color: white !important;
+      padding: 12px 22px !important;
+      border-radius: 3px;
+    }
+
+    .nav-contact:hover {
+      background: var(--gold);
+    }
+
+    /* HERO */
+    .rent-hero {
+      min-height: 560px;
+      background:
+        linear-gradient(rgba(13,31,25,0.68), rgba(13,31,25,0.68)),
+        url('https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=2000&q=85');
+      background-size: cover;
+      background-position: center;
+      display: flex;
+      align-items: center;
+      color: white;
+      text-align: center;
+    }
+
+    .hero-content {
+      max-width: 850px;
+      margin: auto;
+      padding: 70px 20px;
+    }
+
+    .small-heading {
+      color: var(--gold);
+      text-transform: uppercase;
+      letter-spacing: 4px;
+      font-size: 12px;
+      font-weight: 700;
+      margin-bottom: 20px;
+    }
+
+    .rent-hero h1 {
+      font-size: clamp(42px, 6vw, 68px);
+      line-height: 1.15;
+      margin-bottom: 22px;
+    }
+
+    .rent-hero p {
+      color: #e8e8e8;
+      font-size: 16px;
+      line-height: 1.8;
+      max-width: 650px;
+      margin: 0 auto 30px;
+    }
+
+    .gold-btn {
+      display: inline-block;
+      background: var(--gold);
+      color: white;
+      text-decoration: none;
+      padding: 14px 30px;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      transition: 0.3s;
+    }
+
+    .gold-btn:hover {
+      background: white;
+      color: var(--green);
+    }
+
+    /* SEARCH */
+    .search-section {
+      position: relative;
+      margin-top: -45px;
+      z-index: 2;
+    }
+
+    .search-box {
+      background: white;
+      padding: 30px;
+      box-shadow: 0 12px 40px rgba(0,0,0,0.10);
+      border-bottom: 3px solid var(--gold);
+    }
+
+    .search-box label {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--green);
+      margin-bottom: 9px;
+    }
+
+    .search-box .form-control,
+    .search-box .form-select {
+      height: 48px;
+      border: 1px solid #ddd8cd;
+      border-radius: 0;
+      font-size: 13px;
+      box-shadow: none;
+    }
+
+    .search-btn {
+      width: 100%;
+      height: 48px;
+      border: none;
+      background: var(--green);
+      color: white;
+      font-size: 13px;
+      font-weight: 700;
+      transition: 0.3s;
+    }
+
+    .search-btn:hover {
+      background: var(--gold);
+    }
+
+    /* COMMON */
+    .section-padding {
+      padding: 100px 0;
+    }
+
+    .section-label {
+      color: var(--gold);
+      font-size: 12px;
+      letter-spacing: 3px;
+      font-weight: 700;
+      text-transform: uppercase;
+      margin-bottom: 15px;
+    }
+
+    .section-title {
+      color: var(--green);
+      font-size: clamp(32px, 4vw, 46px);
+      margin-bottom: 18px;
+    }
+
+    .section-description {
+      color: #777;
+      line-height: 1.8;
+      font-size: 14px;
+    }
+
+    /* PROPERTY CARDS */
+    .property-section {
+      background: #fff;
+    }
+
+    .property-card {
+      background: white;
+      border: 1px solid #eeeae2;
+      margin-bottom: 30px;
+      transition: 0.35s;
+      height: 100%;
+    }
+
+    .property-card:hover {
+      transform: translateY(-7px);
+      box-shadow: 0 15px 35px rgba(0,0,0,0.09);
+    }
+
+    .property-image {
+      height: 250px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .property-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: 0.5s;
+    }
+
+    .property-card:hover .property-image img {
+      transform: scale(1.06);
+    }
+
+    .property-tag {
+      position: absolute;
+      top: 18px;
+      left: 18px;
+      background: var(--green);
+      color: white;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 8px 14px;
+      letter-spacing: 1px;
+    }
+
+    .property-content {
+      padding: 24px;
+    }
+
+    .property-type {
+      color: var(--gold);
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      margin-bottom: 10px;
+    }
+
+    .property-content h3 {
+      font-size: 23px;
+      color: var(--green);
+      margin-bottom: 10px;
+    }
+
+    .property-location {
+      color: #888;
+      font-size: 13px;
+      margin-bottom: 20px;
+    }
+
+    .property-location i {
+      color: var(--gold);
+      margin-right: 6px;
+    }
+
+    .property-features {
+      display: flex;
+      justify-content: space-between;
+      border-top: 1px solid #eee;
+      border-bottom: 1px solid #eee;
+      padding: 15px 0;
+      margin-bottom: 18px;
+      gap: 8px;
+    }
+
+    .property-features span {
+      font-size: 11px;
+      color: #666;
+    }
+
+    .property-features i {
+      color: var(--gold);
+      margin-right: 4px;
+    }
+
+    .property-bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .property-price {
+      color: var(--green);
+      font-size: 22px;
+      font-weight: 700;
+    }
+
+    .property-price small {
+      color: #888;
+      font-size: 11px;
+      font-weight: 400;
+    }
+
+    .enquire-link {
+      color: var(--gold);
+      font-size: 12px;
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    .enquire-link:hover {
+      color: var(--green);
+    }
+
+    .no-results {
+      display: none;
+      text-align: center;
+      color: #777;
+      padding: 35px;
+      border: 1px dashed #ccc;
+      margin-top: 10px;
+    }
+
+    /* WHY CHOOSE */
+    .why-section {
+      background: var(--ivory);
+    }
+
+    .why-image {
+      height: 510px;
+      width: 100%;
+      object-fit: cover;
+    }
+
+    .why-content {
+      padding: 35px 10px 35px 45px;
+    }
+
+    .why-item {
+      display: flex;
+      gap: 18px;
+      margin-top: 28px;
+    }
+
+    .why-icon {
+      min-width: 52px;
+      height: 52px;
+      background: var(--green);
+      color: var(--gold);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-size: 20px;
+    }
+
+    .why-item h4 {
+      color: var(--green);
+      font-size: 19px;
+      margin-bottom: 7px;
+    }
+
+    .why-item p {
+      font-size: 13px;
+      color: #777;
+      line-height: 1.7;
+      margin: 0;
+    }
+
+    /* PROCESS */
+    .process-section {
+      background: white;
+    }
+
+    .process-card {
+      padding: 35px 25px;
+      border: 1px solid #eeeae2;
+      height: 100%;
+      transition: 0.3s;
+    }
+
+    .process-card:hover {
+      border-color: var(--gold);
+      transform: translateY(-5px);
+    }
+
+    .process-number {
+      font-family: 'Playfair Display', serif;
+      color: var(--gold);
+      font-size: 42px;
+      margin-bottom: 18px;
+    }
+
+    .process-card h3 {
+      color: var(--green);
+      font-size: 21px;
+      margin-bottom: 12px;
+    }
+
+    .process-card p {
+      color: #777;
+      font-size: 13px;
+      line-height: 1.8;
+      margin: 0;
+    }
+
+    /* CTA */
+    .rent-cta {
+      background:
+        linear-gradient(rgba(18,61,50,0.92), rgba(18,61,50,0.92)),
+        url('https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1800&q=85');
+      background-size: cover;
+      background-position: center;
+      padding: 85px 20px;
+      text-align: center;
+      color: white;
+    }
+
+    .rent-cta h2 {
+      font-size: clamp(32px, 4vw, 46px);
+      margin-bottom: 18px;
+    }
+
+    .rent-cta p {
+      color: #ddd;
+      font-size: 14px;
+      max-width: 650px;
+      margin: 0 auto 28px;
+      line-height: 1.8;
+    }
+
+    /* FOOTER */
+    footer {
+      background: #0c2b24;
+      color: white;
+      padding: 75px 0 25px;
+    }
+
+    .footer-logo {
+      width: 150px;
+      height: 55px;
+      object-fit: contain;
+      margin-bottom: 20px;
+    }
+
+    .footer-about {
+      color: #b8c0bb;
+      font-size: 13px;
+      line-height: 1.9;
+      max-width: 310px;
+    }
+
+    footer h4 {
+      color: var(--gold);
+      font-family: 'DM Sans', sans-serif;
+      font-size: 14px;
+      font-weight: 700;
+      margin-bottom: 23px;
+    }
+
+    .footer-links {
+      list-style: none;
+      padding: 0;
+    }
+
+    .footer-links li {
+      margin-bottom: 13px;
+    }
+
+    .footer-links a {
+      color: #b8c0bb;
+      text-decoration: none;
+      font-size: 13px;
+      transition: 0.3s;
+    }
+
+    .footer-links a:hover {
+      color: var(--gold);
+      padding-left: 4px;
+    }
+
+    .footer-contact p {
+      color: #b8c0bb;
+      font-size: 13px;
+      margin-bottom: 15px;
+    }
+
+    .footer-contact i {
+      color: var(--gold);
+      margin-right: 10px;
+    }
+
+    .footer-bottom {
+      border-top: 1px solid #34413a;
+      margin-top: 50px;
+      padding-top: 22px;
+      color: #9ba59f;
+      font-size: 12px;
+      text-align: center;
+    }
+
+    @media (max-width: 991px) {
+      .navbar-nav {
+        padding: 15px 0;
+      }
+
+      .nav-contact {
+        display: inline-block;
+        width: fit-content;
+      }
+
+      .why-content {
+        padding: 40px 10px;
+      }
+
+      .why-image {
+        height: 400px;
+      }
+    }
+
+    @media (max-width: 767px) {
+      .rent-hero {
+        min-height: 480px;
+      }
+
+      .search-section {
+        margin-top: 0;
+      }
+
+      .search-box {
+        padding: 22px;
+      }
+
+      .section-padding {
+        padding: 70px 0;
+      }
+
+      .property-image {
+        height: 230px;
+      }
+
+      .property-features span {
+        font-size: 10px;
+      }
+
+      .why-image {
+        height: 320px;
+      }
+    }
+
+     .footer-logo {
+    color: #d4b978;
+    font-size: 28px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-decoration: none;
+} 
+  </style>
+</head>
+
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar navbar-expand-lg sticky-top">
+    <div class="container">
+      <a class="navbar-brand" href="index.html">
+        <img src="images/aangan logo.png" alt="AANGAN Logo" class="logo-img">
+      </a>
+
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse" id="mainNav">
+        <ul class="navbar-nav ms-auto align-items-lg-center">
+          <li class="nav-item"><a class="nav-link" href="Aangan1.html">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="Aangan2.html">Buy Property</a></li>
+          <li class="nav-item"><a class="nav-link active" href="Aangan3.html">Rent Property</a></li>
+          <li class="nav-item"><a class="nav-link" href="Aangan4.html">About Us</a></li>
+          <li class="nav-item"><a class="nav-link" href="Aangan5.html">Contact</a></li>
+          <li class="nav-item ms-lg-2">
+            <a class="nav-link nav-contact" href="Aangan5.html">Get In Touch</a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="rent-hero">
+    <div class="container">
+      <div class="hero-content">
+        <div class="small-heading">Find Your Perfect Rental Home</div>
+        <h1>A Better Place To Call Home.</h1>
+        <p>
+          Discover thoughtfully selected rental homes that bring together
+          comfort, convenience and a lifestyle you will love.
+        </p>
+        <a href="#properties" class="gold-btn">EXPLORE RENTAL HOMES</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- SEARCH -->
+  <section class="search-section">
+    <div class="container">
+      <div class="search-box">
+        <div class="row g-3 align-items-end">
+          <div class="col-lg-4 col-md-6">
+            <label>LOCATION</label>
+            <input type="text" class="form-control" id="locationFilter" placeholder="Enter city or location">
+          </div>
+
+          <div class="col-lg-3 col-md-6">
+            <label>PROPERTY TYPE</label>
+            <select class="form-select" id="typeFilter">
+              <option value="">All Property Types</option>
+              <option value="apartment">Apartment</option>
+              <option value="villa">Villa</option>
+              <option value="independent house">Independent House</option>
+            </select>
+          </div>
+
+          <div class="col-lg-3 col-md-6">
+            <label>MAXIMUM MONTHLY RENT</label>
+            <select class="form-select" id="priceFilter">
+              <option value="">Any Budget</option>
+              <option value="25000">Up to ₹25,000</option>
+              <option value="40000">Up to ₹40,000</option>
+              <option value="60000">Up to ₹60,000</option>
+              <option value="100000">Up to ₹1,00,000</option>
+            </select>
+          </div>
+
+          <div class="col-lg-2 col-md-6">
+            <button class="search-btn" onclick="filterProperties()">
+              <i class="fas fa-search me-2"></i> SEARCH
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROPERTIES -->
+  <section class="section-padding property-section" id="properties">
+    <div class="container">
+
+      <div class="text-center mb-5">
+        <div class="section-label">Explore Our Collection</div>
+        <h2 class="section-title">Homes Available For Rent</h2>
+        <p class="section-description">
+          Find a space that fits your lifestyle, with carefully selected homes
+          in desirable neighbourhoods.
+        </p>
+      </div>
+
+      <div class="row" id="propertyList">
+
+        <!-- PROPERTY 1 -->
+        <div class="col-lg-4 col-md-6 property-item"
+             data-location="gurgaon" data-type="apartment" data-price="22000">
+          <div class="property-card">
+            <div class="property-image">
+              <img src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=900&q=80" alt="Modern apartment">
+              <span class="property-tag">FOR RENT</span>
+            </div>
+            <div class="property-content">
+              <div class="property-type">Luxury Apartment</div>
+              <h3>Modern City Residence</h3>
+              <div class="property-location"><i class="fas fa-map-marker-alt"></i> Golf Course Road, Gurgaon</div>
+              <div class="property-features">
+                <span><i class="fas fa-bed"></i> 2 Beds</span>
+                <span><i class="fas fa-bath"></i> 2 Baths</span>
+                <span><i class="fas fa-vector-square"></i> 1,250 Sq.ft</span>
+              </div>
+              <div class="property-bottom">
+                <div class="property-price">₹22,000 <small>/ month</small></div>
+                <a href="Aangan5.html" class="enquire-link">ENQUIRE <i class="fas fa-arrow-right"></i></a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- PROPERTY 2 -->
+        <div class="col-lg-4 col-md-6 property-item"
+             data-location="south delhi" data-type="villa" data-price="55000">
+          <div class="property-card">
+            <div class="property-image">
+              <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=900&q=80" alt="Luxury villa">
+              <span class="property-tag">FOR RENT</span>
+            </div>
+            <div class="property-content">
+              <div class="property-type">Premium Villa</div>
+              <h3>The Greenwood Villa</h3>
+              <div class="property-location"><i class="fas fa-map-marker-alt"></i> Vasant Kunj, New Delhi</div>
+              <div class="property-features">
+                <span><i class="fas fa-bed"></i> 3 Beds</span>
+                <span><i class="fas fa-bath"></i> 3 Baths</span>
+                <span><i class="fas fa-vector-square"></i> 2,100 Sq.ft</span>
+              </div>
+              <div class="property-bottom">
+                <div class="property-price">₹55,000 <small>/ month</small></div>
+                <a href="Aangan5.html" class="enquire-link">ENQUIRE <i class="fas fa-arrow-right"></i></a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- PROPERTY 3 -->
+        <div class="col-lg-4 col-md-6 property-item"
+             data-location="noida" data-type="apartment" data-price="18000">
+          <div class="property-card">
+            <div class="property-image">
+              <img src="https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?auto=format&fit=crop&w=900&q=80" alt="Contemporary apartment">
+              <span class="property-tag">FOR RENT</span>
+            </div>
+            <div class="property-content">
+              <div class="property-type">Contemporary Apartment</div>
+              <h3>Urban Living Suites</h3>
+              <div class="property-location"><i class="fas fa-map-marker-alt"></i> Sector 75, Noida</div>
+              <div class="property-features">
+                <span><i class="fas fa-bed"></i> 2 Beds</span>
+                <span><i class="fas fa-bath"></i> 2 Baths</span>
+                <span><i class="fas fa-vector-square"></i> 1,100 Sq.ft</span>
+              </div>
+              <div class="property-bottom">
+                <div class="property-price">₹18,000 <small>/ month</small></div>
+                <a href="Aangan5.html" class="enquire-link">ENQUIRE <i class="fas fa-arrow-right"></i></a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- PROPERTY 4 -->
+        <div class="col-lg-4 col-md-6 property-item"
+             data-location="greater kailash delhi" data-type="independent house" data-price="40000">
+          <div class="property-card">
+            <div class="property-image">
+              <img src="https://images.unsplash.com/photo-1600047509807-ba8f99d2cdde?auto=format&fit=crop&w=900&q=80" alt="Independent house">
+              <span class="property-tag">FOR RENT</span>
+            </div>
+            <div class="property-content">
+              <div class="property-type">Independent House</div>
+              <h3>Classic Family Home</h3>
+              <div class="property-location"><i class="fas fa-map-marker-alt"></i> Greater Kailash, Delhi</div>
+              <div class="property-features">
+                <span><i class="fas fa-bed"></i> 3 Beds</span>
+                <span><i class="fas fa-bath"></i> 2 Baths</span>
+                <span><i class="fas fa-vector-square"></i> 1,800 Sq.ft</span>
+              </div>
+              <div class="property-bottom">
+                <div class="property-price">₹40,000 <small>/ month</small></div>
+                <a href="Aangan5.html" class="enquire-link">ENQUIRE <i class="fas fa-arrow-right"></i></a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- PROPERTY 5 -->
+        <div class="col-lg-4 col-md-6 property-item"
+             data-location="gurgaon" data-type="apartment" data-price="28000">
+          <div class="property-card">
+            <div class="property-image">
+              <img src="https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&w=900&q=80" alt="Elegant apartment">
+              <span class="property-tag">FOR RENT</span>
+            </div>
+            <div class="property-content">
+              <div class="property-type">Elegant Apartment</div>
+              <h3>Serene Heights</h3>
+              <div class="property-location"><i class="fas fa-map-marker-alt"></i> Sector 56, Gurgaon</div>
+              <div class="property-features">
+                <span><i class="fas fa-bed"></i> 2 Beds</span>
+                <span><i class="fas fa-bath"></i> 2 Baths</span>
+                <span><i class="fas fa-vector-square"></i> 1,350 Sq.ft</span>
+              </div>
+              <div class="property-bottom">
+                <div class="property-price">₹28,000 <small>/ month</small></div>
+                <a href="Aangan5.html" class="enquire-link">ENQUIRE <i class="fas fa-arrow-right"></i></a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- PROPERTY 6 -->
+        <div class="col-lg-4 col-md-6 property-item"
+             data-location="south delhi" data-type="villa" data-price="85000">
+          <div class="property-card">
+            <div class="property-image">
+              <img src="https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?auto=format&fit=crop&w=900&q=80" alt="Luxury family home">
+              <span class="property-tag">FOR RENT</span>
+            </div>
+            <div class="property-content">
+              <div class="property-type">Luxury Family Villa</div>
+              <h3>The Ivory Residence</h3>
+              <div class="property-location"><i class="fas fa-map-marker-alt"></i> Saket, New Delhi</div>
+              <div class="property-features">
+                <span><i class="fas fa-bed"></i> 4 Beds</span>
+                <span><i class="fas fa-bath"></i> 4 Baths</span>
+                <span><i class="fas fa-vector-square"></i> 2,800 Sq.ft</span>
+              </div>
+              <div class="property-bottom">
+                <div class="property-price">₹85,000 <small>/ month</small></div>
+                <a href="Aangan5.html" class="enquire-link">ENQUIRE <i class="fas fa-arrow-right"></i></a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="no-results" id="noResults">
+        <i class="fas fa-house fa-2x mb-3"></i>
+        <h4>No matching properties found</h4>
+        <p>Try changing your search filters.</p>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- WHY CHOOSE AANGAN -->
+  <section class="section-padding why-section">
+    <div class="container">
+      <div class="row align-items-center g-5">
+
+        <div class="col-lg-6">
+          <img
+            src="https://images.unsplash.com/photo-1600607687644-c7171b42498f?auto=format&fit=crop&w=1000&q=85"
+            alt="Beautiful modern living room"
+            class="why-image">
+        </div>
+
+        <div class="col-lg-6">
+          <div class="why-content">
+            <div class="section-label">The AANGAN Difference</div>
+            <h2 class="section-title">Rent With Confidence. Live With Comfort.</h2>
+            <p class="section-description">
+              Finding the right rental home should feel simple. We focus on
+              making your property search comfortable, clear and convenient.
+            </p>
+
+            <div class="why-item">
+              <div class="why-icon"><i class="fas fa-house"></i></div>
+              <div>
+                <h4>Carefully Selected Homes</h4>
+                <p>Explore thoughtfully presented properties for different lifestyles and needs.</p>
+              </div>
+            </div>
+
+            <div class="why-item">
+              <div class="why-icon"><i class="fas fa-handshake"></i></div>
+              <div>
+                <h4>Personal Assistance</h4>
+                <p>Get guidance while exploring properties and arranging your enquiries.</p>
+              </div>
+            </div>
+
+            <div class="why-item">
+              <div class="why-icon"><i class="fas fa-key"></i></div>
+              <div>
+                <h4>A Smoother Rental Journey</h4>
+                <p>From your first search to your property visit, we aim to make the process easier.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- RENTING PROCESS -->
+  <section class="section-padding process-section">
+    <div class="container">
+
+      <div class="text-center mb-5">
+        <div class="section-label">Simple & Convenient</div>
+        <h2 class="section-title">Your Journey To A New Home</h2>
+        <p class="section-description">
+          Three simple steps to start exploring your next home.
+        </p>
+      </div>
+
+      <div class="row g-4">
+
+        <div class="col-lg-4 col-md-6">
+          <div class="process-card">
+            <div class="process-number">01</div>
+            <h3>Explore Properties</h3>
+            <p>Browse our collection and discover homes that match your location, budget and lifestyle.</p>
+          </div>
+        </div>
+
+        <div class="col-lg-4 col-md-6">
+          <div class="process-card">
+            <div class="process-number">02</div>
+            <h3>Schedule A Visit</h3>
+            <p>Choose a property you like and contact our team to enquire about a visit.</p>
+          </div>
+        </div>
+
+        <div class="col-lg-4 col-md-6">
+          <div class="process-card">
+            <div class="process-number">03</div>
+            <h3>Find Your Home</h3>
+            <p>Explore the property, understand the details and take the next step towards your new home.</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="rent-cta">
+    <div class="container">
+      <div class="section-label">Your Next Chapter Begins Here</div>
+      <h2>Looking For A Place To Call Home?</h2>
+      <p>
+        Let AANGAN help you discover a home that feels right.
+        Get in touch with us and begin your rental journey.
+      </p>
+      <a href="Aangan5.html" class="gold-btn">TALK TO OUR TEAM</a>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="container">
+      <div class="row g-5">
+
+        <div class="col-lg-4 col-md-6">
+         <a href="index.html" class="footer-logo">AANGAN</a>
+          <p class="footer-about">
+            AANGAN brings thoughtful spaces and meaningful living together.
+            Discover properties that feel like home.
+          </p>
+        </div>
+
+        <div class="col-lg-2 col-md-6">
+          <h4>QUICK LINKS</h4>
+          <ul class="footer-links">
+            <li><a href="Aangan1.html">Home</a></li>
+            <li><a href="Aangan2.html">Buy Property</a></li>
+            <li><a href="Aangan3.html">Rent Property</a></li>
+            <li><a href="Aangan4.html">About Us</a></li>
+            <li><a href="Aangan5.html">Contact</a></li>
+          </ul>
+        </div>
+
+        <div class="col-lg-3 col-md-6">
+          <h4>OUR SERVICES</h4>
+          <ul class="footer-links">
+            <li><a href="Aangan2.html">Property Buying</a></li>
+            <li><a href="Aangan3.html">Property Renting</a></li>
+            <li><a href="Aangan5.html">Property Consultation</a></li>
+            <li><a href="Aangan5.html">Property Assistance</a></li>
+          </ul>
+        </div>
+
+        <div class="col-lg-3 col-md-6">
+          <h4>GET IN TOUCH</h4>
+          <div class="footer-contact">
+            <p><i class="fas fa-map-marker-alt"></i> New Delhi, India</p>
+            <p><i class="fas fa-envelope"></i> hello@aangan.com</p>
+            <p><i class="fas fa-phone"></i> +91 98765 43210</p>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="footer-bottom">
+        © 2026 AANGAN. All Rights Reserved. | Designed with Care.
+      </div>
+    </div>
+  </footer>
+
+  <!-- BOOTSTRAP JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+  <!-- PROPERTY FILTER -->
+  <script>
+    function filterProperties() {
+      const location = document.getElementById('locationFilter').value.toLowerCase().trim();
+      const type = document.getElementById('typeFilter').value.toLowerCase();
+      const price = document.getElementById('priceFilter').value;
+
+      const properties = document.querySelectorAll('.property-item');
+      let visibleCount = 0;
+
+      properties.forEach(property => {
+        const propertyLocation = property.dataset.location.toLowerCase();
+        const propertyType = property.dataset.type.toLowerCase();
+        const propertyPrice = Number(property.dataset.price);
+
+        const matchesLocation = !location || propertyLocation.includes(location);
+        const matchesType = !type || propertyType === type;
+        const matchesPrice = !price || propertyPrice <= Number(price);
+
+        if (matchesLocation && matchesType && matchesPrice) {
+          property.style.display = '';
+          visibleCount++;
+        } else {
+          property.style.display = 'none';
+        }
+      });
+
+      document.getElementById('noResults').style.display =
+        visibleCount === 0 ? 'block' : 'none';
+    }
+  </script>
+
+</body>
+</html>

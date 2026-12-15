@@ -1,0 +1,1254 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ABHYAS | Learn. Grow. Succeed.</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'DM Sans',sans-serif;
+    scroll-behavior:smooth;
+}
+
+:root{
+    --purple:#5546D7;
+    --cream:#F6F3EC;
+    --coral:#FF8A65;
+    --dark:#20212B;
+    --mint:#A9D8C8;
+    --white:#fff;
+}
+
+body{
+    background:var(--cream);
+    color:var(--dark);
+    overflow-x:hidden;
+}
+
+a{text-decoration:none;}
+
+/* NAVBAR */
+
+.navbar{
+    width:100%;
+    padding:24px 8%;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    background:var(--cream);
+    position:sticky;
+    top:0;
+    z-index:1000;
+    box-shadow:0 4px 25px rgba(0,0,0,.04);
+}
+
+.logo{
+    font-family:'Outfit',sans-serif;
+    font-size:34px;
+    font-weight:800;
+    color:var(--purple);
+    letter-spacing:1px;
+}
+
+.logo span{color:var(--coral);}
+
+.nav-links{
+    display:flex;
+    align-items:center;
+    gap:35px;
+}
+
+.nav-links a{
+    color:var(--dark);
+    font-size:15px;
+    font-weight:600;
+    transition:.3s;
+}
+
+.nav-links a:hover{color:var(--purple);}
+
+.nav-btn{
+    background:var(--purple);
+    color:white!important;
+    padding:14px 28px;
+    border-radius:30px;
+}
+
+/* HERO */
+
+.hero{
+    min-height:720px;
+    padding:100px 8%;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:65px;
+}
+
+.hero-content{width:50%;}
+
+.small-label{
+    display:inline-block;
+    background:#E7E2FF;
+    color:var(--purple);
+    padding:12px 20px;
+    border-radius:30px;
+    font-size:13px;
+    font-weight:700;
+    margin-bottom:30px;
+    letter-spacing:.5px;
+}
+
+.hero h1{
+    font-family:'Outfit',sans-serif;
+    font-size:76px;
+    line-height:1.08;
+    font-weight:800;
+    margin-bottom:30px;
+    letter-spacing:-2px;
+}
+
+.hero h1 span{color:var(--purple);}
+
+.hero p{
+    font-size:17px;
+    line-height:1.9;
+    color:#70707C;
+    max-width:530px;
+    margin-bottom:38px;
+}
+
+.hero-buttons{
+    display:flex;
+    align-items:center;
+    gap:18px;
+}
+
+.primary-btn{
+    display:inline-block;
+    background:var(--purple);
+    color:white;
+    padding:17px 32px;
+    border-radius:35px;
+    font-size:15px;
+    font-weight:700;
+    transition:.3s;
+}
+
+.primary-btn:hover{
+    background:var(--dark);
+    transform:translateY(-4px);
+}
+
+.secondary-btn{
+    display:inline-block;
+    color:var(--dark);
+    padding:16px 30px;
+    border:1px solid #D7D2C8;
+    border-radius:35px;
+    font-size:15px;
+    font-weight:700;
+}
+
+.secondary-btn:hover{
+    color:var(--purple);
+    border-color:var(--purple);
+}
+
+.hero-image{
+    width:49%;
+    position:relative;
+}
+
+.hero-image img{
+    width:100%;
+    height:530px;
+    object-fit:cover;
+    border-radius:35px;
+    display:block;
+}
+
+.floating-card{
+    position:absolute;
+    bottom:35px;
+    left:-40px;
+    background:white;
+    padding:22px 28px;
+    border-radius:20px;
+    box-shadow:0 12px 35px rgba(0,0,0,.12);
+}
+
+.floating-card h3{
+    color:var(--purple);
+    font-size:28px;
+    margin-bottom:5px;
+}
+
+.floating-card p{
+    color:#777;
+    font-size:13px;
+    margin:0;
+}
+
+/* STATS */
+
+.stats{
+    background:var(--dark);
+    padding:55px 8%;
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:25px;
+    text-align:center;
+}
+
+.stat h2{
+    color:var(--mint);
+    font-family:'Outfit',sans-serif;
+    font-size:42px;
+    margin-bottom:8px;
+}
+
+.stat p{
+    color:#D0D0D7;
+    font-size:14px;
+}
+
+/* COMMON SECTION */
+
+.section{padding:110px 8%;}
+
+.section-heading{
+    text-align:center;
+    margin-bottom:60px;
+}
+
+.section-heading span{
+    color:var(--coral);
+    font-size:14px;
+    font-weight:800;
+    letter-spacing:2px;
+}
+
+.section-heading h2{
+    font-family:'Outfit',sans-serif;
+    font-size:48px;
+    margin-top:15px;
+}
+
+.section-heading p{
+    color:#777;
+    font-size:16px;
+    margin-top:15px;
+}
+
+/* CATEGORIES */
+
+.categories{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:25px;
+}
+
+.category-card{
+    background:white;
+    padding:42px 25px;
+    border-radius:24px;
+    text-align:center;
+    transition:.3s;
+    border:1px solid #eee9df;
+}
+
+.category-card:hover{
+    transform:translateY(-10px);
+    box-shadow:0 18px 40px rgba(0,0,0,.08);
+}
+
+.category-icon{
+    width:78px;
+    height:78px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    border-radius:22px;
+    margin:0 auto 25px;
+    font-size:30px;
+}
+
+.purple-bg{background:#EAE6FF;color:var(--purple);}
+.coral-bg{background:#FFF0E9;color:var(--coral);}
+.mint-bg{background:#E5F5EF;color:#378B70;}
+.yellow-bg{background:#FFF5D9;color:#D49B20;}
+
+.category-card h3{
+    font-size:20px;
+    margin-bottom:12px;
+}
+
+.category-card p{
+    color:#888;
+    font-size:14px;
+    line-height:1.7;
+}
+
+/* COURSES */
+
+.courses-section{background:#EEEAE1;}
+
+.courses{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:30px;
+}
+
+.course-card{
+    background:white;
+    border-radius:25px;
+    overflow:hidden;
+    transition:.3s;
+}
+
+.course-card:hover{
+    transform:translateY(-9px);
+    box-shadow:0 18px 40px rgba(0,0,0,.10);
+}
+
+.course-image{
+    height:260px;
+    overflow:hidden;
+}
+
+.course-image img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    transition:.5s;
+}
+
+.course-card:hover .course-image img{
+    transform:scale(1.08);
+}
+
+.course-info{padding:28px;}
+
+.course-tag{
+    display:inline-block;
+    background:#EAE6FF;
+    color:var(--purple);
+    font-size:12px;
+    font-weight:700;
+    padding:9px 15px;
+    border-radius:20px;
+    margin-bottom:18px;
+}
+
+.course-info h3{
+    font-family:'Outfit',sans-serif;
+    font-size:24px;
+    margin-bottom:14px;
+}
+
+.course-info p{
+    color:#777;
+    font-size:14px;
+    line-height:1.8;
+    margin-bottom:23px;
+}
+
+.course-bottom{
+    border-top:1px solid #eee;
+    padding-top:20px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+.course-bottom span{
+    font-size:13px;
+    color:#777;
+}
+
+.course-bottom a{
+    color:var(--purple);
+    font-size:14px;
+    font-weight:700;
+}
+
+/* LEARNING BANNER */
+
+.learning-banner{
+    padding:80px 8%;
+    background:var(--mint);
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:40px;
+}
+
+.learning-banner h2{
+    font-family:'Outfit',sans-serif;
+    font-size:43px;
+    max-width:600px;
+    line-height:1.2;
+}
+
+.learning-banner p{
+    font-size:15px;
+    color:#405A51;
+    margin-top:18px;
+    line-height:1.8;
+}
+
+.banner-btn{
+    background:var(--dark);
+    color:white;
+    padding:17px 30px;
+    border-radius:35px;
+    font-weight:700;
+    white-space:nowrap;
+    transition:.3s;
+}
+
+.banner-btn:hover{background:var(--purple);}
+
+/* ABOUT */
+
+.why-section{
+    display:flex;
+    align-items:center;
+    gap:75px;
+}
+
+.why-image{
+    width:49%;
+    position:relative;
+}
+
+.why-image img{
+    width:100%;
+    height:500px;
+    object-fit:cover;
+    border-radius:30px;
+}
+
+.image-note{
+    position:absolute;
+    right:-25px;
+    bottom:30px;
+    background:var(--coral);
+    padding:20px 25px;
+    border-radius:18px;
+    font-weight:800;
+    font-size:17px;
+}
+
+.why-content{flex:1;}
+
+.why-content h2{
+    font-family:'Outfit',sans-serif;
+    font-size:47px;
+    line-height:1.2;
+    margin-bottom:22px;
+}
+
+.why-content>p{
+    color:#777;
+    font-size:15px;
+    line-height:1.9;
+    margin-bottom:30px;
+}
+
+.benefit{
+    display:flex;
+    align-items:center;
+    gap:18px;
+    margin-bottom:25px;
+}
+
+.benefit-icon{
+    width:55px;
+    height:55px;
+    flex-shrink:0;
+    background:#E5F5EF;
+    color:#378B70;
+    border-radius:16px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:21px;
+}
+
+.benefit h4{
+    font-size:16px;
+    margin-bottom:6px;
+}
+
+.benefit p{
+    color:#888;
+    font-size:13px;
+}
+
+/* HOW IT WORKS */
+
+.steps-section{background:#EEEAE1;}
+
+.steps{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:30px;
+}
+
+.step-card{
+    background:white;
+    padding:38px 30px;
+    border-radius:22px;
+    position:relative;
+}
+
+.step-number{
+    font-family:'Outfit',sans-serif;
+    font-size:45px;
+    font-weight:800;
+    color:#DDD8FA;
+    margin-bottom:18px;
+}
+
+.step-card h3{
+    font-size:21px;
+    margin-bottom:13px;
+}
+
+.step-card p{
+    color:#777;
+    font-size:14px;
+    line-height:1.8;
+}
+
+/* TESTIMONIALS */
+
+.testimonials{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:25px;
+}
+
+.review-card{
+    background:white;
+    padding:35px;
+    border-radius:22px;
+    border:1px solid #eee9df;
+}
+
+.stars{
+    color:#F3AD42;
+    font-size:15px;
+    margin-bottom:20px;
+}
+
+.review-card>p{
+    font-size:14px;
+    line-height:1.9;
+    color:#666;
+    margin-bottom:25px;
+}
+
+.student{
+    display:flex;
+    align-items:center;
+    gap:15px;
+}
+
+.student-icon{
+    width:48px;
+    height:48px;
+    border-radius:50%;
+    background:#EAE6FF;
+    color:var(--purple);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-size:19px;
+}
+
+.student h4{font-size:14px;}
+.student span{
+    color:#888;
+    font-size:12px;
+}
+
+/* CTA */
+
+.cta{
+    margin:0 8% 100px;
+    padding:80px 40px;
+    background:var(--purple);
+    border-radius:30px;
+    text-align:center;
+    color:white;
+}
+
+.cta h2{
+    font-family:'Outfit',sans-serif;
+    font-size:45px;
+    margin-bottom:18px;
+}
+
+.cta p{
+    color:#E7E4FF;
+    font-size:16px;
+    margin-bottom:30px;
+}
+
+.cta a{
+    display:inline-block;
+    background:var(--coral);
+    color:var(--dark);
+    padding:17px 35px;
+    border-radius:35px;
+    font-size:15px;
+    font-weight:800;
+    transition:.3s;
+}
+
+.cta a:hover{background:white;}
+
+/* FOOTER */
+
+.footer{
+    background:var(--dark);
+    color:white;
+    padding:80px 8% 30px;
+}
+
+.footer-content{
+    display:grid;
+    grid-template-columns:2fr 1fr 1fr 1.3fr;
+    gap:50px;
+    margin-bottom:60px;
+}
+
+.footer-logo{
+    font-family:'Outfit',sans-serif;
+    font-size:35px;
+    font-weight:800;
+    color:var(--mint);
+    margin-bottom:20px;
+}
+
+.footer-about p{
+    color:#B8B8C0;
+    font-size:14px;
+    line-height:1.9;
+    max-width:310px;
+}
+
+.footer h4{
+    margin-bottom:25px;
+    font-size:17px;
+}
+
+.footer ul{list-style:none;}
+
+.footer ul li{margin-bottom:17px;}
+
+.footer ul a{
+    color:#B8B8C0;
+    font-size:14px;
+    transition:.3s;
+}
+
+.footer ul a:hover{color:var(--mint);}
+
+.social-icons{
+    display:flex;
+    gap:13px;
+    margin-top:25px;
+}
+
+.social-icons a{
+    width:40px;
+    height:40px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    background:#343541;
+    color:white;
+    border-radius:50%;
+    transition:.3s;
+}
+
+.social-icons a:hover{background:var(--purple);}
+
+.copyright{
+    border-top:1px solid #3A3B45;
+    padding-top:25px;
+    text-align:center;
+    color:#92929C;
+    font-size:13px;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:1050px){
+    .navbar{padding:22px 5%;}
+    .nav-links{gap:20px;}
+    .hero{padding:80px 5%;}
+    .hero h1{font-size:62px;}
+    .section{padding:90px 5%;}
+    .footer-content{grid-template-columns:2fr 1fr 1fr;}
+}
+
+@media(max-width:750px){
+    .navbar{
+        flex-direction:column;
+        gap:18px;
+    }
+
+    .nav-links{
+        flex-wrap:wrap;
+        justify-content:center;
+        gap:16px;
+    }
+
+    .nav-links a{font-size:13px;}
+
+    .hero{
+        flex-direction:column;
+        padding:65px 6%;
+        min-height:auto;
+    }
+
+    .hero-content,.hero-image{width:100%;}
+    .hero h1{font-size:52px;}
+    .hero-image img{height:380px;}
+    .floating-card{left:12px;}
+
+    .stats{grid-template-columns:repeat(2,1fr);}
+
+    .categories{grid-template-columns:repeat(2,1fr);}
+    .courses{grid-template-columns:1fr;}
+    .steps{grid-template-columns:1fr;}
+    .testimonials{grid-template-columns:1fr;}
+
+    .learning-banner{
+        flex-direction:column;
+        align-items:flex-start;
+    }
+
+    .learning-banner h2{font-size:35px;}
+
+    .why-section{flex-direction:column;}
+    .why-image{width:100%;}
+    .why-image img{height:380px;}
+    .image-note{right:10px;}
+
+    .why-content h2{font-size:38px;}
+    .section-heading h2{font-size:38px;}
+
+    .cta{margin:0 5% 70px;padding:60px 20px;}
+    .cta h2{font-size:34px;}
+
+    .footer-content{grid-template-columns:1fr 1fr;}
+}
+
+@media(max-width:450px){
+    .logo{font-size:29px;}
+    .nav-links{gap:12px;}
+    .nav-links a{font-size:12px;}
+    .hero h1{font-size:43px;}
+    .hero p{font-size:15px;}
+    .hero-buttons{flex-wrap:wrap;}
+    .hero-image img{height:300px;}
+    .stats{padding:40px 5%;}
+    .stat h2{font-size:32px;}
+    .categories{grid-template-columns:1fr;}
+    .section-heading h2{font-size:32px;}
+    .why-content h2{font-size:33px;}
+    .footer-content{grid-template-columns:1fr;}
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+
+<header class="navbar">
+    <a href="#home" class="logo">ABH<span>YAS.</span></a>
+
+    <nav class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="#categories">Categories</a>
+       <a href="Abhyas2.html">Courses</a>
+       <a href="Abhyas3.html">about</a>
+        <a href="Abhyas4.html">Contact</a>
+        <a href="#login" class="nav-btn">Login</a>
+    </nav>
+</header>
+
+<!-- HERO SECTION -->
+
+<section class="hero" id="home">
+
+    <div class="hero-content">
+
+        <div class="small-label">
+            <i class="fa-solid fa-sparkles"></i>
+            YOUR LEARNING JOURNEY STARTS HERE
+        </div>
+
+        <h1>Learn Today.<br><span>Lead Tomorrow.</span></h1>
+
+        <p>
+            Discover new skills, explore exciting courses and build
+            the future you imagine. Make learning simple, meaningful
+            and enjoyable with ABHYAS.
+        </p>
+
+        <div class="hero-buttons">
+            <a href="#courses" class="primary-btn">
+                Explore Courses <i class="fa-solid fa-arrow-right"></i>
+            </a>
+
+            <a href="#about" class="secondary-btn">Discover More</a>
+        </div>
+
+    </div>
+
+    <div class="hero-image">
+        <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=1200&q=85" alt="Students learning together">
+
+        <div class="floating-card">
+            <h3>10K+</h3>
+            <p>Learning Community</p>
+        </div>
+    </div>
+
+</section>
+
+<!-- STATS -->
+
+<section class="stats">
+
+    <div class="stat">
+        <h2>10K+</h2>
+        <p>Active Students</p>
+    </div>
+
+    <div class="stat">
+        <h2>50+</h2>
+        <p>Expert Courses</p>
+    </div>
+
+    <div class="stat">
+        <h2>25+</h2>
+        <p>Professional Mentors</p>
+    </div>
+
+    <div class="stat">
+        <h2>95%</h2>
+        <p>Student Satisfaction</p>
+    </div>
+
+</section>
+
+<!-- CATEGORIES -->
+
+<section class="section" id="categories">
+
+    <div class="section-heading">
+        <span>EXPLORE YOUR INTERESTS</span>
+        <h2>Browse Categories</h2>
+        <p>Find the right learning path for your goals.</p>
+    </div>
+
+    <div class="categories">
+
+        <div class="category-card">
+            <div class="category-icon purple-bg">
+                <i class="fa-solid fa-code"></i>
+            </div>
+            <h3>Development</h3>
+            <p>Build your digital skills and create something amazing.</p>
+        </div>
+
+        <div class="category-card">
+            <div class="category-icon coral-bg">
+                <i class="fa-solid fa-pen-nib"></i>
+            </div>
+            <h3>Design</h3>
+            <p>Bring your creative ideas to life with design.</p>
+        </div>
+
+        <div class="category-card">
+            <div class="category-icon mint-bg">
+                <i class="fa-solid fa-chart-line"></i>
+            </div>
+            <h3>Business</h3>
+            <p>Learn business fundamentals and grow your knowledge.</p>
+        </div>
+
+        <div class="category-card">
+            <div class="category-icon yellow-bg">
+                <i class="fa-solid fa-bullhorn"></i>
+            </div>
+            <h3>Marketing</h3>
+            <p>Understand digital marketing and online branding.</p>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- COURSES -->
+
+<section class="section courses-section" id="courses">
+
+    <div class="section-heading">
+        <span>LEARN SOMETHING NEW</span>
+        <h2>Popular Courses</h2>
+        <p>Explore some of our popular learning programs.</p>
+    </div>
+
+    <div class="courses">
+
+      <div class="course-card" onclick="window.location.href='courses.html#courses'" style="cursor:pointer;">
+            <div class="course-image">
+                <img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=1000&q=85" alt="Web development">
+            </div>
+
+            <div class="course-info">
+                <span class="course-tag">DEVELOPMENT</span>
+                <h3>Web Development</h3>
+                <p>Learn HTML, CSS and JavaScript to create modern and responsive websites.</p>
+
+                <div class="course-bottom">
+                    <span><i class="fa-regular fa-clock"></i> 8 Weeks</span>
+                    <span>Explore Course <i class="fa-solid fa-arrow-right"></i></span>
+                </div>
+            </div>
+        </div>
+
+       <div class="course-card" onclick="window.location.href='courses.html#courses'" style="cursor:pointer;">
+            <div class="course-image">
+                <img src="https://images.unsplash.com/photo-1558655146-9f40138edfeb?auto=format&fit=crop&w=1000&q=85" alt="Graphic design">
+            </div>
+
+            <div class="course-info">
+                <span class="course-tag">DESIGN</span>
+                <h3>Graphic Designing</h3>
+                <p>Explore visual creativity, typography, branding and professional layouts.</p>
+
+                <div class="course-bottom">
+                    <span><i class="fa-regular fa-clock"></i> 6 Weeks</span>
+                    <span>Explore Course <i class="fa-solid fa-arrow-right"></i></span>
+                </div>
+            </div>
+        </div>
+
+       <div class="course-card" onclick="window.location.href='courses.html#courses'" style="cursor:pointer;">
+            <div class="course-image">
+                <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1000&q=85" alt="Digital marketing">
+            </div>
+
+            <div class="course-info">
+                <span class="course-tag">MARKETING</span>
+                <h3>Digital Marketing</h3>
+                <p>Understand social media, online branding and digital growth strategies.</p>
+
+                <div class="course-bottom">
+                    <span><i class="fa-regular fa-clock"></i> 5 Weeks</span>
+                   <span>Explore Course <i class="fa-solid fa-arrow-right"></i></span>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- LEARNING BANNER -->
+
+<section class="learning-banner">
+
+    <div>
+        <h2>Make Learning a Part of Your Everyday Life.</h2>
+        <p>Small steps every day can create a big difference in your future.</p>
+    </div>
+
+    <a href="#courses" class="banner-btn">
+        Start Exploring <i class="fa-solid fa-arrow-right"></i>
+    </a>
+
+</section>
+
+<!-- ABOUT -->
+
+<section class="section why-section" id="about">
+
+    <div class="why-image">
+        <img src="https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=1100&q=85" alt="Students studying">
+        <div class="image-note">Learn. Grow. Achieve.</div>
+    </div>
+
+    <div class="why-content">
+
+        <span class="small-label">WHY CHOOSE ABHYAS?</span>
+
+        <h2>Learning That Moves You Forward.</h2>
+
+        <p>
+            We believe that everyone deserves access to meaningful
+            learning. ABHYAS brings knowledge, creativity and growth
+            together in one learning experience.
+        </p>
+
+        <div class="benefit">
+            <div class="benefit-icon">
+                <i class="fa-solid fa-book-open"></i>
+            </div>
+            <div>
+                <h4>Quality Learning Content</h4>
+                <p>Learn with clear and structured study material.</p>
+            </div>
+        </div>
+
+        <div class="benefit">
+            <div class="benefit-icon">
+                <i class="fa-solid fa-user-graduate"></i>
+            </div>
+            <div>
+                <h4>Learn at Your Own Pace</h4>
+                <p>Make progress according to your schedule.</p>
+            </div>
+        </div>
+
+        <div class="benefit">
+            <div class="benefit-icon">
+                <i class="fa-solid fa-award"></i>
+            </div>
+            <div>
+                <h4>Build Practical Skills</h4>
+                <p>Turn your knowledge into real-world skills.</p>
+            </div>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- HOW IT WORKS -->
+
+<section class="section steps-section">
+
+    <div class="section-heading">
+        <span>YOUR PATH TO SUCCESS</span>
+        <h2>How ABHYAS Works</h2>
+        <p>Three simple steps to begin your learning journey.</p>
+    </div>
+
+    <div class="steps">
+
+        <div class="step-card">
+            <div class="step-number">01</div>
+            <h3>Choose Your Course</h3>
+            <p>Explore different categories and select a course that matches your interests and goals.</p>
+        </div>
+
+        <div class="step-card">
+            <div class="step-number">02</div>
+            <h3>Start Learning</h3>
+            <p>Learn new concepts through structured lessons and practical learning material.</p>
+        </div>
+
+        <div class="step-card">
+            <div class="step-number">03</div>
+            <h3>Grow Your Skills</h3>
+            <p>Practice what you learn, track your progress and move closer to your goals.</p>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- TESTIMONIALS -->
+
+<section class="section">
+
+    <div class="section-heading">
+        <span>STUDENT EXPERIENCES</span>
+        <h2>What Learners Say</h2>
+        <p>Some sample feedback from our learning community.</p>
+    </div>
+
+    <div class="testimonials">
+
+        <div class="review-card">
+            <div class="stars">
+                <i class="fa-solid fa-star"></i>
+                <i class="fa-solid fa-star"></i>
+                <i class="fa-solid fa-star"></i>
+                <i class="fa-solid fa-star"></i>
+                <i class="fa-solid fa-star"></i>
+            </div>
+
+            <p>"The learning experience is simple and easy to follow. It helped me understand new topics with confidence."</p>
+
+            <div class="student">
+                <div class="student-icon"><i class="fa-solid fa-user"></i></div>
+                <div>
+                    <h4>Rahul Sharma</h4>
+                    <span>Student</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="review-card">
+            <div class="stars">
+                <i class="fa-solid fa-star"></i>
+                <i class="fa-solid fa-star"></i>
+                <i class="fa-solid fa-star"></i>
+                <i class="fa-solid fa-star"></i>
+                <i class="fa-solid fa-star"></i>
+            </div>
+
+            <p>"I really like the organized course structure. It makes learning new skills feel more manageable."</p>
+
+            <div class="student">
+                <div class="student-icon"><i class="fa-solid fa-user"></i></div>
+                <div>
+                    <h4>Priya Verma</h4>
+                    <span>Student</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="review-card">
+            <div class="stars">
+                <i class="fa-solid fa-star"></i>
+                <i class="fa-solid fa-star"></i>
+                <i class="fa-solid fa-star"></i>
+                <i class="fa-solid fa-star"></i>
+                <i class="fa-solid fa-star"></i>
+            </div>
+
+            <p>"A clean and welcoming platform that encourages me to keep learning and improving every day."</p>
+
+            <div class="student">
+                <div class="student-icon"><i class="fa-solid fa-user"></i></div>
+                <div>
+                    <h4>Aman Gupta</h4>
+                    <span>Student</span>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- CALL TO ACTION -->
+
+<section class="cta">
+
+    <h2>Ready to Start Learning?</h2>
+
+    <p>Your next opportunity begins with one small step. Start your journey with ABHYAS today.</p>
+
+    <a href="#courses">Start Your Journey <i class="fa-solid fa-arrow-right"></i></a>
+
+</section>
+
+<!-- FOOTER -->
+
+<footer class="footer" id="contact">
+
+    <div class="footer-content">
+
+        <div class="footer-about">
+            <div class="footer-logo">ABHYAS.</div>
+
+            <p>
+                Learn new skills, discover your potential and create
+                a better future with ABHYAS. Your journey towards
+                knowledge starts here.
+            </p>
+
+            <div class="social-icons">
+                <a href="#"><i class="fa-brands fa-instagram"></i></a>
+                <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
+                <a href="#"><i class="fa-brands fa-linkedin-in"></i></a>
+            </div>
+        </div>
+
+        <div>
+            <h4>Explore</h4>
+            <ul>
+                <li><a href="#home">Home</a></li>
+                <li><a href="#categories">Categories</a></li>
+                <li><a href="#courses">Courses</a></li>
+                <li><a href="#about">About Us</a></li>
+            </ul>
+        </div>
+
+        <div>
+            <h4>Categories</h4>
+            <ul>
+                <li><a href="#courses">Development</a></li>
+                <li><a href="#courses">Design</a></li>
+                <li><a href="#courses">Business</a></li>
+                <li><a href="#courses">Marketing</a></li>
+            </ul>
+        </div>
+
+        <div>
+            <h4>Get In Touch</h4>
+            <ul>
+                <li><a href="mailto:hello@abhyas.com">hello@abhyas.com</a></li>
+                <li><a href="#contact">Help & Support</a></li>
+                <li><a href="#contact">Contact Us</a></li>
+            </ul>
+        </div>
+
+    </div>
+
+    <div class="copyright">
+        © 2026 ABHYAS. All Rights Reserved. Designed with care.
+    </div>
+
+</footer>
+
+<script>
+document.querySelectorAll('a[href^="#"]').forEach(function(link){
+
+    link.addEventListener('click',function(event){
+
+        const targetId = this.getAttribute('href');
+        const target = document.querySelector(targetId);
+
+        if(target){
+            event.preventDefault();
+
+            target.scrollIntoView({
+                behavior:'smooth',
+                block:'start'
+            });
+        }
+
+    });
+
+});
+</script>
+
+</body>
+</html>

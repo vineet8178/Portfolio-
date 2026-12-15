@@ -1,0 +1,659 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rooms & Suites | RAJVILAS</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+<style>
+:root {
+  --dark: #242124;
+  --wine: #642F3A;
+  --rose: #B88A79;
+  --blush: #E9DDD7;
+  --cream: #F7F2ED;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: var(--cream);
+  color: var(--dark);
+  font-family: 'DM Sans', sans-serif;
+}
+
+h1, h2, h3, h4 {
+  font-family: 'Cormorant Garamond', serif;
+}
+
+.navbar {
+  background: var(--dark);
+  padding: 17px 0;
+}
+
+.navbar-brand {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 31px;
+  letter-spacing: 4px;
+  color: white !important;
+}
+
+.nav-link {
+  color: #eee !important;
+  font-size: 12px;
+  letter-spacing: 1.5px;
+  margin-left: 20px;
+}
+
+.nav-link:hover,
+.nav-link.active {
+  color: var(--rose) !important;
+}
+
+.book-btn {
+  background: var(--rose);
+  color: white;
+  padding: 12px 23px;
+  text-decoration: none;
+  font-size: 11px;
+  letter-spacing: 1.5px;
+  display: inline-block;
+  border: 1px solid var(--rose);
+  transition: .3s;
+}
+
+.book-btn:hover {
+  background: var(--wine);
+  color: white;
+  border-color: var(--wine);
+}
+
+.hero {
+  min-height: 510px;
+  background:
+  linear-gradient(rgba(25,18,19,.48), rgba(25,18,19,.55)),
+  url('https://images.unsplash.com/photo-1611892440504-42a792e24d32?auto=format&fit=crop&w=2000&q=85');
+  background-size: cover;
+  background-position: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  color: white;
+}
+
+.hero-content {
+  max-width: 750px;
+  padding: 30px;
+}
+
+.small-heading {
+  color: var(--rose);
+  letter-spacing: 4px;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.hero h1 {
+  font-size: clamp(48px, 7vw, 78px);
+  margin: 15px 0;
+}
+
+.hero p {
+  color: #eee;
+  font-size: 14px;
+  line-height: 1.9;
+}
+
+.section-space {
+  padding: 85px 0;
+}
+
+.section-title {
+  font-size: 49px;
+  color: var(--dark);
+  margin: 12px 0;
+}
+
+.section-description {
+  color: #777;
+  font-size: 14px;
+  line-height: 1.9;
+  max-width: 600px;
+  margin: auto;
+}
+
+.room-card {
+  background: white;
+  height: 100%;
+  transition: .35s;
+}
+
+.room-card:hover {
+  transform: translateY(-7px);
+  box-shadow: 0 15px 40px rgba(0,0,0,.09);
+}
+
+.room-image {
+  height: 270px;
+  overflow: hidden;
+  position: relative;
+}
+
+.room-image img {
+  height: 100%;
+  width: 100%;
+  object-fit: cover;
+  transition: .5s;
+}
+
+.room-card:hover .room-image img {
+  transform: scale(1.06);
+}
+
+.room-label {
+  position: absolute;
+  top: 18px;
+  left: 18px;
+  background: var(--wine);
+  color: white;
+  padding: 9px 14px;
+  font-size: 10px;
+  letter-spacing: 1px;
+}
+
+.room-content {
+  padding: 27px;
+}
+
+.room-content h3 {
+  font-size: 30px;
+  margin-bottom: 10px;
+}
+
+.room-content p {
+  color: #777;
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+.room-features {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 17px;
+  border-top: 1px solid #eee;
+  border-bottom: 1px solid #eee;
+  padding: 16px 0;
+  margin: 20px 0;
+  color: #777;
+  font-size: 11px;
+}
+
+.room-features i {
+  color: var(--rose);
+  margin-right: 6px;
+}
+
+.room-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.price {
+  font-size: 23px;
+  color: var(--wine);
+  font-family: 'Cormorant Garamond', serif;
+}
+
+.price small {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 10px;
+  color: #777;
+}
+
+.text-link {
+  color: var(--wine);
+  text-decoration: none;
+  font-size: 11px;
+  letter-spacing: 1px;
+  border-bottom: 1px solid var(--rose);
+  padding-bottom: 5px;
+}
+
+.amenities {
+  background: var(--dark);
+  color: white;
+}
+
+.amenities .section-title {
+  color: white;
+}
+
+.amenity-box {
+  padding: 30px 15px;
+  border: 1px solid rgba(255,255,255,.13);
+  height: 100%;
+  text-align: center;
+  transition: .3s;
+}
+
+.amenity-box:hover {
+  background: var(--wine);
+}
+
+.amenity-box i {
+  color: var(--rose);
+  font-size: 27px;
+  margin-bottom: 17px;
+}
+
+.amenity-box h4 {
+  font-size: 24px;
+}
+
+.amenity-box p {
+  color: #bbb;
+  font-size: 12px;
+  margin: 0;
+}
+
+.cta {
+  padding: 85px 20px;
+  text-align: center;
+  background: var(--blush);
+}
+
+.cta h2 {
+  font-size: 48px;
+  margin: 15px 0;
+}
+
+.cta p {
+  color: #777;
+  font-size: 14px;
+  margin-bottom: 25px;
+}
+
+footer {
+  background: var(--dark);
+  color: white;
+  padding: 55px 0 20px;
+}
+
+.footer-brand {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 35px;
+  letter-spacing: 4px;
+}
+
+footer p {
+  color: #aaa;
+  font-size: 12px;
+  line-height: 1.9;
+}
+
+footer a {
+  color: #ccc;
+  text-decoration: none;
+  font-size: 12px;
+  display: block;
+  margin-bottom: 12px;
+}
+
+footer a:hover {
+  color: var(--rose);
+}
+
+.footer-bottom {
+  border-top: 1px solid #444;
+  margin-top: 35px;
+  padding-top: 20px;
+  color: #aaa;
+  font-size: 11px;
+}
+
+@media(max-width:768px) {
+  .hero {
+    min-height: 420px;
+  }
+
+  .section-space {
+    padding: 60px 0;
+  }
+
+  .section-title {
+    font-size: 39px;
+  }
+
+  .room-image {
+    height: 240px;
+  }
+
+  .nav-link {
+    margin-left: 0;
+    padding: 12px 0;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg navbar-dark sticky-top">
+<div class="container">
+
+<a class="navbar-brand" href="index.html">RAJVILAS</a>
+
+<button class="navbar-toggler" type="button"
+data-bs-toggle="collapse" data-bs-target="#mainNav">
+<span class="navbar-toggler-icon"></span>
+</button>
+
+<div class="collapse navbar-collapse" id="mainNav">
+
+<ul class="navbar-nav ms-auto align-items-lg-center">
+
+<li class="nav-item">
+<a class="nav-link" href="Rajvilas1.html">HOME</a>
+</li>
+
+<li class="nav-item">
+<a class="nav-link active" href="rooms.html">ROOMS & SUITES</a>
+</li>
+
+<li class="nav-item">
+<a class="nav-link" href="Rajvilas3.html">EXPERIENCES</a>
+</li>
+
+<li class="nav-item">
+<a class="nav-link" href="Rajvilas4.html">CONTACT</a>
+</li>
+
+<li class="nav-item ms-lg-4 mt-3 mt-lg-0">
+<a href="contact.html" class="book-btn">BOOK YOUR STAY</a>
+</li>
+
+</ul>
+</div>
+</div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+<div class="hero-content">
+
+<div class="small-heading">LUXURY REDEFINED</div>
+
+<h1>Rooms & Suites</h1>
+
+<p>
+Discover a world of timeless elegance, where royal heritage
+meets modern comfort and every stay becomes a beautiful memory.
+</p>
+
+<a href="#rooms" class="book-btn mt-3">EXPLORE OUR ROOMS</a>
+
+</div>
+</section>
+
+<!-- INTRO -->
+<section class="section-space text-center">
+<div class="container">
+
+<div class="small-heading">YOUR ROYAL RETREAT</div>
+
+<h2 class="section-title">A Stay Beyond Ordinary</h2>
+
+<p class="section-description">
+Every room at Rajvilas tells a story of royal elegance.
+Thoughtfully designed interiors, warm hospitality and
+beautiful details create an unforgettable experience.
+</p>
+
+</div>
+</section>
+
+<!-- ROOMS -->
+<section class="pb-5" id="rooms">
+<div class="container">
+
+<div class="row g-4">
+
+<!-- ROOM 1 -->
+<div class="col-lg-4 col-md-6">
+<div class="room-card">
+
+<div class="room-image">
+<img src="https://images.unsplash.com/photo-1611892440504-42a792e24d32?auto=format&fit=crop&w=900&q=85" alt="Deluxe Room">
+<div class="room-label">MOST POPULAR</div>
+</div>
+
+<div class="room-content">
+
+<div class="small-heading">01 / DELUXE COLLECTION</div>
+
+<h3>Deluxe Room</h3>
+
+<p>
+A beautiful blend of refined comfort and elegant
+interiors for a peaceful royal escape.
+</p>
+
+<div class="room-features">
+<span><i class="fa-solid fa-user"></i> 2 Guests</span>
+<span><i class="fa-solid fa-bed"></i> King Bed</span>
+<span><i class="fa-solid fa-expand"></i> 350 Sq.ft.</span>
+</div>
+
+<div class="room-bottom">
+<div class="price">₹8,500 <small>/ NIGHT</small></div>
+<a href="contact.html" class="text-link">BOOK NOW →</a>
+</div>
+
+</div>
+</div>
+</div>
+
+<!-- ROOM 2 -->
+<div class="col-lg-4 col-md-6">
+<div class="room-card">
+
+<div class="room-image">
+<img src="https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?auto=format&fit=crop&w=900&q=85" alt="Royal Suite">
+<div class="room-label">ROYAL COLLECTION</div>
+</div>
+
+<div class="room-content">
+
+<div class="small-heading">02 / SIGNATURE COLLECTION</div>
+
+<h3>Royal Suite</h3>
+
+<p>
+Experience the charm of royal living with
+spacious interiors and luxurious details.
+</p>
+
+<div class="room-features">
+<span><i class="fa-solid fa-user"></i> 3 Guests</span>
+<span><i class="fa-solid fa-bed"></i> King Bed</span>
+<span><i class="fa-solid fa-expand"></i> 550 Sq.ft.</span>
+</div>
+
+<div class="room-bottom">
+<div class="price">₹14,500 <small>/ NIGHT</small></div>
+<a href="contact.html" class="text-link">BOOK NOW →</a>
+</div>
+
+</div>
+</div>
+</div>
+
+<!-- ROOM 3 -->
+<div class="col-lg-4 col-md-6">
+<div class="room-card">
+
+<div class="room-image">
+<img src="https://images.unsplash.com/photo-1611892440504-4cb1b6a6c7c1?auto=format&fit=crop&w=900&q=85" alt="Presidential Suite">
+<div class="room-label">EXCLUSIVE LUXURY</div>
+</div>
+
+<div class="room-content">
+
+<div class="small-heading">03 / GRAND COLLECTION</div>
+
+<h3>Presidential Suite</h3>
+
+<p>
+The ultimate expression of luxury with
+grand spaces and an exceptional royal atmosphere.
+</p>
+
+<div class="room-features">
+<span><i class="fa-solid fa-user"></i> 4 Guests</span>
+<span><i class="fa-solid fa-bed"></i> King Bed</span>
+<span><i class="fa-solid fa-expand"></i> 850 Sq.ft.</span>
+</div>
+
+<div class="room-bottom">
+<div class="price">₹22,000 <small>/ NIGHT</small></div>
+<a href="contact.html" class="text-link">BOOK NOW →</a>
+</div>
+
+</div>
+</div>
+</div>
+
+</div>
+</div>
+</section>
+
+<!-- AMENITIES -->
+<section class="amenities section-space">
+<div class="container">
+
+<div class="text-center mb-5">
+<div class="small-heading">THOUGHTFUL DETAILS</div>
+<h2 class="section-title">Room Amenities</h2>
+<p class="section-description" style="color:#bbb;">
+Everything you need for a comfortable and memorable stay.
+</p>
+</div>
+
+<div class="row g-3">
+
+<div class="col-6 col-lg-3">
+<div class="amenity-box">
+<i class="fa-solid fa-wifi"></i>
+<h4>Free Wi-Fi</h4>
+<p>Stay connected</p>
+</div>
+</div>
+
+<div class="col-6 col-lg-3">
+<div class="amenity-box">
+<i class="fa-solid fa-snowflake"></i>
+<h4>Air Conditioning</h4>
+<p>Perfect comfort</p>
+</div>
+</div>
+
+<div class="col-6 col-lg-3">
+<div class="amenity-box">
+<i class="fa-solid fa-mug-hot"></i>
+<h4>Tea & Coffee</h4>
+<p>In-room service</p>
+</div>
+</div>
+
+<div class="col-6 col-lg-3">
+<div class="amenity-box">
+<i class="fa-solid fa-tv"></i>
+<h4>Smart TV</h4>
+<p>Modern entertainment</p>
+</div>
+</div>
+
+</div>
+</div>
+</section>
+
+<!-- CTA -->
+<section class="cta">
+<div class="container">
+
+<div class="small-heading">YOUR ROYAL EXPERIENCE AWAITS</div>
+
+<h2>Make Your Stay Extraordinary</h2>
+
+<p>
+Step into a world of elegance and discover the art of royal living.
+</p>
+
+<a href="contact.html" class="book-btn">RESERVE YOUR ROOM</a>
+
+</div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+<div class="container">
+
+<div class="row g-4">
+
+<div class="col-lg-4">
+<div class="footer-brand">RAJVILAS</div>
+<p class="mt-3">
+The art of royal living. Experience timeless
+Indian hospitality with modern luxury.
+</p>
+</div>
+
+<div class="col-lg-2 col-6">
+<h5 class="mb-3">EXPLORE</h5>
+<a href="index.html">Home</a>
+<a href="rooms.html">Rooms & Suites</a>
+<a href="experiences.html">Experiences</a>
+<a href="contact.html">Contact</a>
+</div>
+
+<div class="col-lg-3 col-6">
+<h5 class="mb-3">CONTACT</h5>
+<p>Jaipur, Rajasthan, India</p>
+<p>+91 98765 43210</p>
+<p>hello@rajvilas.com</p>
+</div>
+
+<div class="col-lg-3">
+<h5 class="mb-3">FOLLOW US</h5>
+<a href="#"><i class="fa-brands fa-instagram me-2"></i> Instagram</a>
+<a href="#"><i class="fa-brands fa-facebook me-2"></i> Facebook</a>
+<a href="#"><i class="fa-brands fa-pinterest me-2"></i> Pinterest</a>
+</div>
+
+</div>
+
+<div class="footer-bottom text-center">
+© 2026 RAJVILAS. ALL RIGHTS RESERVED.
+</div>
+
+</div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,787 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ABHYAS | About Us</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+:root {
+    --purple: #5546D7;
+    --cream: #F6F3EC;
+    --coral: #FF8A65;
+    --dark: #20212B;
+    --mint: #A9D8C8;
+    --white: #FFFFFF;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--dark);
+}
+
+h1, h2, h3, h4 {
+    font-family: 'Outfit', sans-serif;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+.container {
+    width: 88%;
+    max-width: 1250px;
+    margin: auto;
+}
+
+/* NAVBAR */
+
+.navbar {
+    padding: 22px 0;
+    background: var(--cream);
+    border-bottom: 1px solid #e6e1d8;
+}
+
+.nav-content {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.logo {
+    font-family: Outfit;
+    font-size: 30px;
+    font-weight: 800;
+    color: var(--purple);
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 32px;
+}
+
+.nav-links a {
+    font-size: 14px;
+    font-weight: 600;
+    transition: .3s;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+    color: var(--purple);
+}
+
+.nav-btn {
+    background: var(--purple);
+    color: white !important;
+    padding: 13px 24px;
+    border-radius: 30px;
+}
+
+/* HERO */
+
+.hero {
+    padding: 90px 0;
+}
+
+.hero-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 65px;
+    align-items: center;
+}
+
+.tag {
+    display: inline-block;
+    padding: 9px 17px;
+    border-radius: 30px;
+    background: #e8e4ff;
+    color: var(--purple);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    margin-bottom: 22px;
+}
+
+.hero h1 {
+    font-size: clamp(44px, 5vw, 65px);
+    line-height: 1.12;
+    margin-bottom: 22px;
+}
+
+.hero h1 span {
+    color: var(--purple);
+}
+
+.hero p {
+    color: #73717b;
+    font-size: 15px;
+    line-height: 1.9;
+    margin-bottom: 30px;
+}
+
+.primary-btn {
+    display: inline-block;
+    padding: 15px 27px;
+    background: var(--purple);
+    color: white;
+    border-radius: 9px;
+    font-weight: 700;
+    transition: .3s;
+}
+
+.primary-btn:hover {
+    background: var(--dark);
+    transform: translateY(-3px);
+}
+
+.hero-image {
+    position: relative;
+}
+
+.hero-image img {
+    width: 100%;
+    height: 440px;
+    object-fit: cover;
+    border-radius: 25px;
+}
+
+.image-note {
+    position: absolute;
+    bottom: 25px;
+    left: -25px;
+    background: white;
+    padding: 20px 25px;
+    border-radius: 13px;
+    box-shadow: 0 10px 30px #20212b20;
+}
+
+.image-note strong {
+    display: block;
+    font-family: Outfit;
+    font-size: 22px;
+    color: var(--purple);
+}
+
+.image-note small {
+    color: #777;
+}
+
+/* STORY */
+
+.story {
+    background: white;
+    padding: 90px 0;
+}
+
+.story-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 65px;
+    align-items: center;
+}
+
+.story-image img {
+    width: 100%;
+    height: 420px;
+    object-fit: cover;
+    border-radius: 20px;
+}
+
+.story-text h2 {
+    font-size: 42px;
+    line-height: 1.2;
+    margin: 15px 0 20px;
+}
+
+.story-text p {
+    color: #777;
+    line-height: 1.9;
+    font-size: 14px;
+    margin-bottom: 17px;
+}
+
+.small-title {
+    color: var(--purple);
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+/* MISSION VISION */
+
+.mission {
+    padding: 90px 0;
+}
+
+.section-heading {
+    text-align: center;
+    margin-bottom: 45px;
+}
+
+.section-heading h2 {
+    font-size: 40px;
+    margin: 13px 0;
+}
+
+.section-heading p {
+    color: #777;
+    font-size: 14px;
+}
+
+.mission-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 25px;
+}
+
+.mission-card {
+    padding: 42px;
+    border-radius: 18px;
+    background: white;
+}
+
+.mission-card:nth-child(2) {
+    background: var(--mint);
+}
+
+.mission-card i {
+    font-size: 32px;
+    color: var(--purple);
+    margin-bottom: 22px;
+}
+
+.mission-card h3 {
+    font-size: 26px;
+    margin-bottom: 14px;
+}
+
+.mission-card p {
+    font-size: 14px;
+    line-height: 1.9;
+    color: #6e6c76;
+}
+
+/* WHY US */
+
+.why {
+    background: var(--dark);
+    padding: 90px 0;
+    color: white;
+}
+
+.why .section-heading p {
+    color: #b9bac5;
+}
+
+.why .section-heading h2 {
+    color: white;
+}
+
+.why-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+}
+
+.why-card {
+    background: #30313d;
+    padding: 30px;
+    border-radius: 15px;
+    transition: .3s;
+}
+
+.why-card:hover {
+    transform: translateY(-7px);
+    background: #393a49;
+}
+
+.why-card i {
+    font-size: 27px;
+    color: var(--mint);
+    margin-bottom: 20px;
+}
+
+.why-card h3 {
+    font-size: 19px;
+    margin-bottom: 12px;
+}
+
+.why-card p {
+    color: #b9bac5;
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+/* JOURNEY */
+
+.journey {
+    padding: 90px 0;
+}
+
+.journey-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.journey-card {
+    background: white;
+    padding: 32px;
+    border-radius: 15px;
+    border: 1px solid #ebe7df;
+}
+
+.journey-number {
+    font-family: Outfit;
+    font-size: 42px;
+    font-weight: 800;
+    color: var(--coral);
+    margin-bottom: 15px;
+}
+
+.journey-card h3 {
+    font-size: 21px;
+    margin-bottom: 12px;
+}
+
+.journey-card p {
+    color: #777;
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+/* CTA */
+
+.cta {
+    padding: 0 0 90px;
+}
+
+.cta-box {
+    background: var(--mint);
+    text-align: center;
+    padding: 70px 25px;
+    border-radius: 22px;
+}
+
+.cta-box h2 {
+    font-size: 40px;
+    margin-bottom: 15px;
+}
+
+.cta-box p {
+    color: #52635c;
+    margin-bottom: 25px;
+}
+
+.cta-box .primary-btn {
+    background: var(--dark);
+}
+
+/* FOOTER */
+
+footer {
+    background: var(--dark);
+    color: white;
+    padding: 65px 0 25px;
+}
+
+.footer-grid {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr 1fr 1fr;
+    gap: 35px;
+    padding-bottom: 45px;
+}
+
+.footer-logo {
+    font-family: Outfit;
+    color: var(--mint);
+    font-size: 29px;
+    font-weight: 800;
+    margin-bottom: 15px;
+}
+
+.footer-col h3 {
+    font-size: 17px;
+    margin-bottom: 20px;
+}
+
+.footer-col p,
+.footer-col a {
+    color: #b9bac5;
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+.footer-col a {
+    display: block;
+    margin-bottom: 12px;
+}
+
+.footer-col a:hover {
+    color: var(--mint);
+}
+
+.copyright {
+    border-top: 1px solid #41424d;
+    padding-top: 22px;
+    text-align: center;
+    color: #999ba7;
+    font-size: 12px;
+}
+
+/* RESPONSIVE */
+
+@media(max-width: 900px) {
+    .hero-grid, .story-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .why-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .footer-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media(max-width: 600px) {
+    .container { width: 90%; }
+
+    .nav-content {
+        flex-direction: column;
+        gap: 18px;
+    }
+
+    .nav-links {
+        gap: 14px;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .nav-links a { font-size: 12px; }
+
+    .hero, .story, .mission, .why, .journey {
+        padding: 60px 0;
+    }
+
+    .hero h1 { font-size: 43px; }
+
+    .hero-image img, .story-image img {
+        height: 290px;
+    }
+
+    .image-note { left: 10px; }
+
+    .mission-grid, .why-grid, .journey-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .section-heading h2 { font-size: 32px; }
+
+    .cta-box h2 { font-size: 30px; }
+
+    .footer-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 25px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+    <div class="container nav-content">
+        <a href="index.html" class="logo">ABHYAS.</a>
+
+        <div class="nav-links">
+            <a href="Abhyas1.html">Home</a>
+            <a href="Abhyas2.html">Courses</a>
+            <a href="#story" class="active">About</a>
+            <a href="Abhyas2.html"Abhyas2>Explore</a>
+            <a href="Abhyas4.html">Contact</a>
+            <a href="courses.html#courses" class="nav-btn">Join Now</a>
+        </div>
+    </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+    <div class="container hero-grid">
+
+        <div>
+            <span class="tag">GET TO KNOW ABHYAS</span>
+
+            <h1>Learning Today.<br>
+            <span>Growing Tomorrow.</span></h1>
+
+            <p>
+                ABHYAS is a learning platform concept created to make
+                skill development simple, accessible and meaningful.
+                We believe every learner deserves the opportunity to
+                discover their potential.
+            </p>
+
+            <a href="Abhyas2.html" class="primary-btn">
+                Discover Courses <i class="fa-solid fa-arrow-right"></i>
+            </a>
+        </div>
+
+        <div class="hero-image">
+            <img src="https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=1000&q=85" alt="Team working together">
+
+            <div class="image-note">
+                <strong>Learn With Purpose</strong>
+                <small>Make every lesson count.</small>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<!-- OUR STORY -->
+<section class="story" id="story">
+    <div class="container story-grid">
+
+        <div class="story-image">
+            <img src="https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=1000&q=85" alt="Students learning">
+        </div>
+
+        <div class="story-text">
+            <span class="small-title">OUR STORY</span>
+
+            <h2>A Place Where Curiosity Meets Opportunity.</h2>
+
+            <p>
+                We created ABHYAS with a simple thought: learning
+                should not feel complicated. It should inspire people
+                to ask questions, explore new ideas and improve every day.
+            </p>
+
+            <p>
+                Our platform brings different learning categories
+                together in one place, helping learners explore skills
+                in design, technology, business and more.
+            </p>
+
+            <p>
+                Whether you are taking your first step or building
+                on what you already know, ABHYAS is designed to make
+                your learning journey more engaging.
+            </p>
+        </div>
+
+    </div>
+</section>
+
+<!-- MISSION AND VISION -->
+<section class="mission">
+    <div class="container">
+
+        <div class="section-heading">
+            <span class="small-title">WHAT DRIVES US</span>
+            <h2>Our Mission & Vision</h2>
+            <p>The ideas that shape the ABHYAS learning experience.</p>
+        </div>
+
+        <div class="mission-grid">
+
+            <div class="mission-card">
+                <i class="fa-solid fa-bullseye"></i>
+                <h3>Our Mission</h3>
+                <p>
+                    To make learning accessible, understandable and
+                    engaging. We aim to encourage learners to develop
+                    practical skills and build confidence through
+                    continuous learning.
+                </p>
+            </div>
+
+            <div class="mission-card">
+                <i class="fa-solid fa-eye"></i>
+                <h3>Our Vision</h3>
+                <p>
+                    To create a learning environment where curiosity
+                    leads to growth, ideas turn into skills and every
+                    individual feels encouraged to reach their potential.
+                </p>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- WHY CHOOSE US -->
+<section class="why">
+    <div class="container">
+
+        <div class="section-heading">
+            <span class="small-title">THE ABHYAS DIFFERENCE</span>
+            <h2>Why Learn With Us?</h2>
+            <p>A learning experience designed around your growth.</p>
+        </div>
+
+        <div class="why-grid">
+
+            <div class="why-card">
+                <i class="fa-solid fa-book-open"></i>
+                <h3>Simple Learning</h3>
+                <p>Clear and structured learning experiences that make new topics easier to explore.</p>
+            </div>
+
+            <div class="why-card">
+                <i class="fa-solid fa-laptop-code"></i>
+                <h3>Modern Skills</h3>
+                <p>Explore useful skills across technology, creativity and business.</p>
+            </div>
+
+            <div class="why-card">
+                <i class="fa-solid fa-clock"></i>
+                <h3>Flexible Learning</h3>
+                <p>Discover learning at a pace that feels comfortable for you.</p>
+            </div>
+
+            <div class="why-card">
+                <i class="fa-solid fa-lightbulb"></i>
+                <h3>Creative Thinking</h3>
+                <p>Build curiosity, explore ideas and look at challenges in new ways.</p>
+            </div>
+
+            <div class="why-card">
+                <i class="fa-solid fa-chart-line"></i>
+                <h3>Personal Growth</h3>
+                <p>Keep improving your knowledge and developing your confidence.</p>
+            </div>
+
+            <div class="why-card">
+                <i class="fa-solid fa-compass"></i>
+                <h3>Explore More</h3>
+                <p>Find different subjects and discover the direction you want to take.</p>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- LEARNING JOURNEY -->
+<section class="journey">
+    <div class="container">
+
+        <div class="section-heading">
+            <span class="small-title">YOUR NEXT STEP</span>
+            <h2>How Your Journey Begins</h2>
+            <p>Three simple steps to start exploring and learning.</p>
+        </div>
+
+        <div class="journey-grid">
+
+            <div class="journey-card">
+                <div class="journey-number">01</div>
+                <h3>Discover</h3>
+                <p>Explore different categories and find the subjects that interest you.</p>
+            </div>
+
+            <div class="journey-card">
+                <div class="journey-number">02</div>
+                <h3>Start Learning</h3>
+                <p>Choose a course and begin building your knowledge and skills.</p>
+            </div>
+
+            <div class="journey-card">
+                <div class="journey-number">03</div>
+                <h3>Keep Growing</h3>
+                <p>Practice what you learn and keep moving towards your goals.</p>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- CTA -->
+<section class="cta">
+    <div class="container">
+        <div class="cta-box">
+            <h2>Your Learning Journey Starts Here.</h2>
+            <p>Explore new possibilities and take the next step with ABHYAS.</p>
+            <a href="Abhyas2.html" class="primary-btn">
+                Explore All Courses <i class="fa-solid fa-arrow-right"></i>
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer id="contact">
+    <div class="container">
+
+        <div class="footer-grid">
+
+            <div class="footer-col">
+                <div class="footer-logo">ABHYAS.</div>
+                <p>Learn new skills, discover your potential and build a better future with ABHYAS.</p>
+            </div>
+
+            <div class="footer-col">
+                <h3>Quick Links</h3>
+                <a href="Abhyas1.html">Home</a>
+                <a href="Abhyas2.html">Courses</a>
+                <a href="Abhyas3.html">About Us</a>
+                <a href="Abhyas4.html">Contact</a>
+            </div>
+
+            <div class="footer-col">
+                <h3>Explore</h3>
+                <a href="Abhyas2.html#Abhyas2">Development</a>
+                <a href="Abhyas2.html#Abhyas2">Design</a>
+                <a href="Abhyas2.html#Abhyas2">Business</a>
+                <a href="Abhyas2.html#Abhyas2">Marketing</a>
+            </div>
+
+            <div class="footer-col">
+                <h3>Get In Touch</h3>
+                <p><i class="fa-regular fa-envelope"></i> hello@abhyas.com</p>
+                <p><i class="fa-solid fa-location-dot"></i> India</p>
+            </div>
+
+        </div>
+
+        <div class="copyright">
+            © 2026 ABHYAS. All Rights Reserved. Designed for Learning.
+        </div>
+
+    </div>
+</footer>
+
+<script>
+document.querySelectorAll('a[href^="#"]').forEach(link => {
+    link.addEventListener('click', function(event) {
+        const target = document.querySelector(this.getAttribute('href'));
+
+        if (target) {
+            event.preventDefault();
+            target.scrollIntoView({ behavior: 'smooth' });
+        }
+    });
+});
+</script>
+
+</body>
+</html>

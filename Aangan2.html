@@ -1,0 +1,891 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Buy Property | AANGAN</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --green:#123D32;
+  --ivory:#EDE9DF;
+  --charcoal:#252B29;
+  --gold:#B89B63;
+}
+
+*{margin:0;padding:0;box-sizing:border-box}
+
+body{
+  font-family:'DM Sans',sans-serif;
+  background:#faf9f6;
+  color:var(--charcoal);
+}
+
+h1,h2,h3,h4{
+  font-family:'Playfair Display',serif;
+}
+
+.navbar{
+  background:var(--ivory);
+  padding:12px 7%;
+  box-shadow:0 2px 15px #0000000c;
+}
+
+.logo-img{
+  width:155px;
+  height:55px;
+  object-fit:contain;
+}
+
+.nav-link{
+  color:var(--charcoal);
+  font-weight:600;
+  margin-left:17px;
+}
+
+.nav-link:hover,.nav-link.active{
+  color:var(--gold);
+}
+
+.nav-btn{
+  background:var(--green);
+  color:white;
+  padding:10px 20px;
+  text-decoration:none;
+  border-radius:4px;
+  margin-left:15px;
+}
+
+.nav-btn:hover{
+  background:var(--gold);
+  color:white;
+}
+
+/* HERO */
+
+.hero{
+  min-height:450px;
+  background:linear-gradient(#102e27a8,#102e27a8),
+  url('https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=1800') center/cover;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  color:white;
+  padding:70px 20px;
+}
+
+.hero-content{
+  max-width:750px;
+}
+
+.hero h1{
+  font-size:55px;
+  margin-bottom:20px;
+}
+
+.hero p{
+  font-size:17px;
+  color:#eee;
+  line-height:1.8;
+}
+
+.gold-line{
+  width:70px;
+  height:3px;
+  background:var(--gold);
+  margin:20px auto;
+}
+
+/* SEARCH */
+
+.search-wrapper{
+  position:relative;
+  margin-top:-45px;
+}
+
+.search-box{
+  background:white;
+  padding:28px;
+  border-radius:8px;
+  box-shadow:0 10px 35px #00000012;
+}
+
+.search-box label{
+  font-weight:600;
+  margin-bottom:9px;
+}
+
+.search-box input,
+.search-box select{
+  padding:13px;
+  border:1px solid #ddd;
+  border-radius:4px;
+}
+
+.search-btn{
+  background:var(--green);
+  color:white;
+  border:none;
+  padding:13px;
+  width:100%;
+  border-radius:4px;
+  margin-top:29px;
+}
+
+.search-btn:hover{
+  background:var(--gold);
+}
+
+/* COMMON SECTION */
+
+.section{
+  padding:85px 0;
+}
+
+.section-heading{
+  text-align:center;
+  margin-bottom:45px;
+}
+
+.section-heading h2{
+  color:var(--green);
+  font-size:40px;
+}
+
+.section-heading p{
+  color:#777;
+  margin-top:12px;
+}
+
+/* PROPERTY CARDS */
+
+.property-card{
+  background:white;
+  border-radius:8px;
+  overflow:hidden;
+  box-shadow:0 5px 22px #0000000d;
+  transition:.3s;
+  height:100%;
+  margin-bottom:25px;
+}
+
+.property-card:hover{
+  transform:translateY(-7px);
+  box-shadow:0 12px 30px #00000018;
+}
+
+.property-img-wrap{
+  position:relative;
+}
+
+.property-img{
+  width:100%;
+  height:245px;
+  object-fit:cover;
+}
+
+.sale-tag{
+  position:absolute;
+  top:15px;
+  left:15px;
+  background:var(--gold);
+  color:white;
+  padding:7px 15px;
+  font-size:12px;
+  border-radius:3px;
+}
+
+.property-info{
+  padding:22px;
+}
+
+.property-info h4{
+  font-size:22px;
+  color:var(--green);
+}
+
+.location{
+  color:#777;
+  font-size:14px;
+  margin:9px 0;
+}
+
+.price{
+  color:var(--gold);
+  font-size:23px;
+  font-weight:700;
+  margin-top:12px;
+}
+
+.details{
+  display:flex;
+  justify-content:space-between;
+  border-top:1px solid #eee;
+  border-bottom:1px solid #eee;
+  padding:15px 0;
+  margin:15px 0;
+  font-size:13px;
+}
+
+.view-btn{
+  display:block;
+  text-align:center;
+  background:var(--green);
+  color:white;
+  padding:12px;
+  text-decoration:none;
+  border-radius:4px;
+}
+
+.view-btn:hover{
+  background:var(--gold);
+  color:white;
+}
+
+/* CATEGORIES */
+
+.category-card{
+  background:white;
+  padding:30px 15px;
+  text-align:center;
+  border-radius:7px;
+  box-shadow:0 5px 20px #00000009;
+  transition:.3s;
+  height:100%;
+}
+
+.category-card:hover{
+  background:var(--green);
+  color:white;
+  transform:translateY(-5px);
+}
+
+.category-icon{
+  font-size:38px;
+  margin-bottom:15px;
+}
+
+.category-card h4{
+  font-size:20px;
+  margin-bottom:8px;
+}
+
+/* FEATURE BANNER */
+
+.feature-banner{
+  background:var(--green);
+  color:white;
+  padding:75px 0;
+}
+
+.feature-banner h2{
+  font-size:42px;
+  margin-bottom:20px;
+}
+
+.feature-banner p{
+  color:#e0e7e2;
+  line-height:1.9;
+}
+
+.feature-img{
+  width:100%;
+  height:350px;
+  object-fit:cover;
+  border-radius:7px;
+}
+
+.gold-btn{
+  display:inline-block;
+  background:var(--gold);
+  color:white;
+  text-decoration:none;
+  padding:13px 28px;
+  border-radius:4px;
+  margin-top:15px;
+}
+
+/* WHY US */
+
+.why-card{
+  padding:30px 22px;
+  background:white;
+  text-align:center;
+  border-radius:7px;
+  box-shadow:0 5px 20px #00000009;
+  height:100%;
+}
+
+.why-icon{
+  font-size:35px;
+  color:var(--gold);
+  margin-bottom:18px;
+}
+
+.why-card h4{
+  color:var(--green);
+  font-size:21px;
+  margin-bottom:12px;
+}
+
+.why-card p{
+  color:#777;
+  font-size:14px;
+  line-height:1.8;
+}
+
+/* TESTIMONIALS */
+
+.testimonial-section{
+  background:var(--ivory);
+  padding:80px 0;
+}
+
+.testimonial{
+  background:white;
+  padding:30px;
+  border-radius:7px;
+  height:100%;
+}
+
+.stars{
+  color:var(--gold);
+  letter-spacing:3px;
+  margin-bottom:15px;
+}
+
+.testimonial p{
+  color:#666;
+  line-height:1.8;
+}
+
+.testimonial h5{
+  color:var(--green);
+  margin-top:20px;
+  font-weight:700;
+}
+
+/* CTA */
+
+.cta{
+  background:linear-gradient(#123d32dd,#123d32dd),
+  url('https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=1400') center/cover;
+  text-align:center;
+  color:white;
+  padding:85px 20px;
+}
+
+.cta h2{
+  font-size:40px;
+  margin-bottom:15px;
+}
+
+.cta p{
+  color:#eee;
+}
+
+/* FOOTER */
+
+footer{
+  background:#0c2b24;
+  color:white;
+  padding:65px 7% 20px;
+}
+
+.footer-logo{
+  width:155px;
+  height:60px;
+  object-fit:contain;
+}
+
+footer h5{
+  color:var(--gold);
+  margin-bottom:20px;
+}
+
+footer p{
+  color:#c8d1cc;
+  line-height:1.8;
+  font-size:14px;
+}
+
+footer a{
+  display:block;
+  color:#c8d1cc;
+  text-decoration:none;
+  margin:12px 0;
+  font-size:14px;
+}
+
+footer a:hover{
+  color:var(--gold);
+}
+
+.footer-bottom{
+  border-top:1px solid #ffffff25;
+  padding-top:20px;
+  margin-top:35px;
+  text-align:center;
+}
+
+#noResult{
+  display:none;
+  text-align:center;
+  padding:35px;
+}
+
+@media(max-width:768px){
+  .hero h1{font-size:38px}
+  .section-heading h2{font-size:32px}
+  .feature-banner h2,.cta h2{font-size:32px}
+  .nav-link{margin-left:0}
+  .nav-btn{display:inline-block;margin:10px 0}
+}
+
+ .footer-logo {
+    color: #d4b978;
+    font-size: 28px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-decoration: none;
+} 
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+
+<nav class="navbar navbar-expand-lg">
+<div class="container-fluid">
+
+<a class="navbar-brand" href="index.html">
+<img src="images/aangan logo.png" class="logo-img" alt="AANGAN Logo">
+</a>
+
+<button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu">
+<span class="navbar-toggler-icon"></span>
+</button>
+
+<div class="collapse navbar-collapse" id="menu">
+<ul class="navbar-nav ms-auto align-items-lg-center">
+<li class="nav-item"><a class="nav-link" href="Aangan1.html">Home</a></li>
+<li class="nav-item"><a class="nav-link active" href="Aangan2.html">Buy Property</a></li>
+<li class="nav-item"><a class="nav-link" href="Aangan3.html">Rent Property</a></li>
+<li class="nav-item"><a class="nav-link" href="Aangan4.html">About Us</a></li>
+<li class="nav-item"><a class="nav-link" href="Aangan5.html">Contact</a></li>
+</ul>
+<a href="Aangan5.html" class="nav-btn">Get In Touch</a>
+</div>
+
+</div>
+</nav>
+
+<!-- HERO -->
+
+<section class="hero">
+<div class="hero-content">
+<p>WELCOME TO AANGAN REAL ESTATE</p>
+<div class="gold-line"></div>
+<h1>Find A Place To Call Home</h1>
+<p>Discover thoughtfully selected homes, beautiful apartments and premium properties. Your dream home is waiting for you.</p>
+</div>
+</section>
+
+<!-- SEARCH -->
+
+<div class="container search-wrapper">
+<div class="search-box">
+<div class="row">
+
+<div class="col-md-3 mb-2">
+<label>Location</label>
+<input type="text" id="location" class="form-control" placeholder="Enter location">
+</div>
+
+<div class="col-md-3 mb-2">
+<label>Property Type</label>
+<select id="type" class="form-select">
+<option value="">All Types</option>
+<option>Apartment</option>
+<option>Villa</option>
+<option>Independent House</option>
+</select>
+</div>
+
+<div class="col-md-3 mb-2">
+<label>Maximum Budget</label>
+<select id="budget" class="form-select">
+<option value="">Any Budget</option>
+<option value="5000000">Under ₹50 Lakh</option>
+<option value="10000000">Under ₹1 Crore</option>
+<option value="20000000">Under ₹2 Crore</option>
+</select>
+</div>
+
+<div class="col-md-3 mb-2">
+<button class="search-btn" onclick="filterProperties()">Search Property</button>
+</div>
+
+</div>
+</div>
+</div>
+
+<!-- PROPERTIES -->
+
+<section class="section container">
+
+<div class="section-heading">
+<p style="color:#B89B63;font-weight:700;letter-spacing:2px;">EXPLORE OUR COLLECTION</p>
+<h2>Properties For Sale</h2>
+<p>Find the perfect property that matches your lifestyle and dreams.</p>
+</div>
+
+<div class="row" id="propertyList">
+
+<div class="col-md-4 property-item" data-location="delhi" data-type="Apartment" data-price="8500000">
+<div class="property-card">
+<div class="property-img-wrap">
+<img class="property-img" src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=800" alt="Luxury apartment">
+<span class="sale-tag">FOR SALE</span>
+</div>
+<div class="property-info">
+<h4>Modern Luxury Apartment</h4>
+<p class="location">📍 South Delhi, New Delhi</p>
+<div class="price">₹85 Lakh</div>
+<div class="details"><span>🛏 3 Beds</span><span>🚿 2 Baths</span><span>📐 1450 Sq.Ft.</span></div>
+<a href="Aangan property details.html" class="view-btn">View Details</a>
+</div>
+</div>
+</div>
+
+<div class="col-md-4 property-item" data-location="noida" data-type="Villa" data-price="15000000">
+<div class="property-card">
+<div class="property-img-wrap">
+<img class="property-img" src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=800" alt="Luxury villa">
+<span class="sale-tag">FOR SALE</span>
+</div>
+<div class="property-info">
+<h4>Elegant Family Villa</h4>
+<p class="location">📍 Noida, Uttar Pradesh</p>
+<div class="price">₹1.5 Crore</div>
+<div class="details"><span>🛏 4 Beds</span><span>🚿 3 Baths</span><span>📐 2200 Sq.Ft.</span></div>
+<a href="Aangan property details.html" class="view-btn">View Details</a>
+</div>
+</div>
+</div>
+
+<div class="col-md-4 property-item" data-location="gurgaon" data-type="Independent House" data-price="4500000">
+<div class="property-card">
+<div class="property-img-wrap">
+<img class="property-img" src="https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?w=800" alt="Independent house">
+<span class="sale-tag">FOR SALE</span>
+</div>
+<div class="property-info">
+<h4>Beautiful Family House</h4>
+<p class="location">📍 Gurgaon, Haryana</p>
+<div class="price">₹45 Lakh</div>
+<div class="details"><span>🛏 2 Beds</span><span>🚿 2 Baths</span><span>📐 1100 Sq.Ft.</span></div>
+<a href="Aangan property details.html" class="view-btn">View Details</a>
+</div>
+</div>
+</div>
+
+<div class="col-md-4 property-item" data-location="jaipur" data-type="Villa" data-price="18000000">
+<div class="property-card">
+<div class="property-img-wrap">
+<img class="property-img" src="https://images.unsplash.com/photo-1600047509807-ba8f99d2cdde?w=800" alt="Modern villa">
+<span class="sale-tag">FOR SALE</span>
+</div>
+<div class="property-info">
+<h4>Royal Garden Villa</h4>
+<p class="location">📍 Jaipur, Rajasthan</p>
+<div class="price">₹1.8 Crore</div>
+<div class="details"><span>🛏 4 Beds</span><span>🚿 4 Baths</span><span>📐 2600 Sq.Ft.</span></div>
+<a href="Aangan property details.html" class="view-btn">View Details</a>
+</div>
+</div>
+</div>
+
+<div class="col-md-4 property-item" data-location="delhi" data-type="Apartment" data-price="6500000">
+<div class="property-card">
+<div class="property-img-wrap">
+<img class="property-img" src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?w=800" alt="Premium apartment">
+<span class="sale-tag">FOR SALE</span>
+</div>
+<div class="property-info">
+<h4>Premium City Apartment</h4>
+<p class="location">📍 Dwarka, New Delhi</p>
+<div class="price">₹65 Lakh</div>
+<div class="details"><span>🛏 3 Beds</span><span>🚿 2 Baths</span><span>📐 1350 Sq.Ft.</span></div>
+<a href="Aangan property details.html" class="view-btn">View Details</a>
+</div>
+</div>
+</div>
+
+<div class="col-md-4 property-item" data-location="agra" data-type="Independent House" data-price="3800000">
+<div class="property-card">
+<div class="property-img-wrap">
+<img class="property-img" src="https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?w=800" alt="Independent home">
+<span class="sale-tag">FOR SALE</span>
+</div>
+<div class="property-info">
+<h4>Peaceful Independent Home</h4>
+<p class="location">📍 Agra, Uttar Pradesh</p>
+<div class="price">₹38 Lakh</div>
+<div class="details"><span>🛏 2 Beds</span><span>🚿 2 Baths</span><span>📐 1000 Sq.Ft.</span></div>
+<a href="Aangan property details.html" class="view-btn">View Details</a>
+</div>
+</div>
+</div>
+
+</div>
+
+<p id="noResult">No properties found. Please try another search.</p>
+
+</section>
+
+<!-- CATEGORIES -->
+
+<section class="section" style="background:#EDE9DF;">
+<div class="container">
+
+<div class="section-heading">
+<p style="color:#B89B63;font-weight:700;letter-spacing:2px;">FIND YOUR STYLE</p>
+<h2>Explore Property Types</h2>
+<p>Choose a home that feels just right for you.</p>
+</div>
+
+<div class="row g-4">
+
+<div class="col-md-3 col-6">
+<div class="category-card">
+<div class="category-icon">🏢</div>
+<h4>Apartments</h4>
+<p>Modern city living</p>
+</div>
+</div>
+
+<div class="col-md-3 col-6">
+<div class="category-card">
+<div class="category-icon">🏡</div>
+<h4>Villas</h4>
+<p>Luxury and comfort</p>
+</div>
+</div>
+
+<div class="col-md-3 col-6">
+<div class="category-card">
+<div class="category-icon">🏠</div>
+<h4>Independent Homes</h4>
+<p>Your own private space</p>
+</div>
+</div>
+
+<div class="col-md-3 col-6">
+<div class="category-card">
+<div class="category-icon">🏘️</div>
+<h4>Family Homes</h4>
+<p>Made for togetherness</p>
+</div>
+</div>
+
+</div>
+</div>
+</section>
+
+<!-- FEATURE BANNER -->
+
+<section class="feature-banner">
+<div class="container">
+<div class="row align-items-center g-5">
+
+<div class="col-md-6">
+<p style="color:#B89B63;font-weight:700;letter-spacing:2px;">A HOME THAT INSPIRES</p>
+<h2>More Than Just A House, It's Your Happy Place.</h2>
+<p>Every home has a story. At AANGAN, we help you find a space where beautiful memories begin. Explore homes designed for comfort, warmth and a better tomorrow.</p>
+<a href="Aangan5.html" class="gold-btn">Talk To Our Team</a>
+</div>
+
+<div class="col-md-6">
+<img class="feature-img" src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=1000" alt="Beautiful home interior">
+</div>
+
+</div>
+</div>
+</section>
+
+<!-- WHY CHOOSE US -->
+
+<section class="section container">
+
+<div class="section-heading">
+<p style="color:#B89B63;font-weight:700;letter-spacing:2px;">THE AANGAN PROMISE</p>
+<h2>Why Choose AANGAN?</h2>
+<p>We make your property journey simple, clear and comfortable.</p>
+</div>
+
+<div class="row g-4">
+
+<div class="col-md-4">
+<div class="why-card">
+<div class="why-icon">🏡</div>
+<h4>Carefully Selected Homes</h4>
+<p>Explore a thoughtfully presented collection of properties for different needs and lifestyles.</p>
+</div>
+</div>
+
+<div class="col-md-4">
+<div class="why-card">
+<div class="why-icon">🤝</div>
+<h4>Personal Guidance</h4>
+<p>Get support while exploring property options and deciding what suits your requirements.</p>
+</div>
+</div>
+
+<div class="col-md-4">
+<div class="why-card">
+<div class="why-icon">✨</div>
+<h4>Simple Experience</h4>
+<p>Enjoy a smooth and convenient way to discover homes and connect with our team.</p>
+</div>
+</div>
+
+</div>
+</section>
+
+<!-- TESTIMONIALS -->
+
+<section class="testimonial-section">
+<div class="container">
+
+<div class="section-heading">
+<p style="color:#B89B63;font-weight:700;letter-spacing:2px;">HAPPY HOME STORIES</p>
+<h2>What People Say</h2>
+<p>Experiences that make us proud.</p>
+</div>
+
+<div class="row g-4">
+
+<div class="col-md-4">
+<div class="testimonial">
+<div class="stars">★★★★★</div>
+<p>"The experience of exploring homes was simple and enjoyable. The website made it easy to compare different options."</p>
+<h5>Rahul Sharma</h5>
+<small>New Delhi</small>
+</div>
+</div>
+
+<div class="col-md-4">
+<div class="testimonial">
+<div class="stars">★★★★★</div>
+<p>"I loved the clean presentation and beautiful property options. It made my home search feel much easier."</p>
+<h5>Priya Verma</h5>
+<small>Noida</small>
+</div>
+</div>
+
+<div class="col-md-4">
+<div class="testimonial">
+<div class="stars">★★★★★</div>
+<p>"A lovely experience with a simple design and helpful property information. It was easy to explore."</p>
+<h5>Arjun Mehta</h5>
+<small>Gurgaon</small>
+</div>
+</div>
+
+</div>
+</div>
+</section>
+
+<!-- CTA -->
+
+<section class="cta">
+<h2>Ready To Find Your Dream Home?</h2>
+<p>Let's take the first step towards your new beginning.</p>
+<a href="Aangan5.html" class="gold-btn">Contact AANGAN</a>
+</section>
+
+<!-- FOOTER -->
+
+<footer>
+<div class="row g-4">
+
+<div class="col-md-4">
+ <a href="index.html" class="footer-logo">AANGAN</a>
+<p class="mt-3">Har Ghar, Ek Nayi Shuruaat.</p>
+<p>Helping you discover a place where your dreams feel at home.</p>
+</div>
+
+<div class="col-md-2">
+<h5>Quick Links</h5>
+<a href="Aangan1.html">Home</a>
+<a href="buy.html">Buy Property</a>
+<a href="Aangan3.html">Rent Property</a>
+<a href="Aangan4.html">About Us</a>
+</div>
+
+<div class="col-md-3">
+<h5>Property Types</h5>
+<a href="#propertyList">Apartments</a>
+<a href="#propertyList">Villas</a>
+<a href="#propertyList">Independent Houses</a>
+<a href="#propertyList">Family Homes</a>
+</div>
+
+<div class="col-md-3">
+<h5>Contact Us</h5>
+<p>New Delhi, India</p>
+<p>Email: info@aangan.com</p>
+<p>Phone: +91 98765 43210</p>
+</div>
+
+</div>
+
+<div class="footer-bottom">
+<p>© 2026 AANGAN. All Rights Reserved.</p>
+</div>
+</footer>
+
+<script>
+function filterProperties(){
+
+const location=document.getElementById("location").value.toLowerCase().trim();
+const type=document.getElementById("type").value;
+const budget=Number(document.getElementById("budget").value)||Infinity;
+
+const properties=document.querySelectorAll(".property-item");
+let visible=0;
+
+properties.forEach(property=>{
+
+const propertyLocation=property.dataset.location;
+const propertyType=property.dataset.type;
+const propertyPrice=Number(property.dataset.price);
+
+const matchLocation=!location||propertyLocation.includes(location);
+const matchType=!type||propertyType===type;
+const matchBudget=propertyPrice<=budget;
+
+if(matchLocation&&matchType&&matchBudget){
+property.style.display="";
+visible++;
+}else{
+property.style.display="none";
+}
+
+});
+
+document.getElementById("noResult").style.display=visible?"none":"block";
+}
+</script>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>

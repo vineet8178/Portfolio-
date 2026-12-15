@@ -1,0 +1,1348 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Vineet | Creative Designer & Developer</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet">
+
+<style>
+
+:root{
+--bg:#F7F5F0;
+--cream:#EAE5DC;
+--dark:#242424;
+--muted:#77736D;
+--accent:#A58B65;
+--white:#FFFFFF;
+--line:#DDD8CE;
+}
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
+
+html{
+scroll-behavior:smooth;
+scroll-padding-top:90px;
+}
+
+body{
+background:var(--bg);
+color:var(--dark);
+font-family:'DM Sans',sans-serif;
+}
+
+h1,h2,h3,h4{
+font-family:'Manrope',sans-serif;
+}
+
+a{
+text-decoration:none;
+}
+
+/* NAVBAR */
+
+.navbar{
+background:rgba(247,245,240,.94);
+backdrop-filter:blur(15px);
+border-bottom:1px solid var(--line);
+padding:19px 0;
+}
+
+.navbar-brand{
+font-family:'Manrope',sans-serif;
+font-weight:800;
+font-size:24px;
+letter-spacing:-1px;
+color:var(--dark)!important;
+}
+
+.navbar-brand span{
+color:var(--accent);
+}
+
+.nav-link{
+color:var(--dark)!important;
+font-size:13px;
+font-weight:600;
+margin-left:25px;
+}
+
+.nav-link:hover{
+color:var(--accent)!important;
+}
+
+.nav-contact{
+border:1px solid var(--dark);
+padding:10px 20px!important;
+border-radius:30px;
+margin-left:30px;
+}
+
+.nav-contact:hover{
+background:var(--dark);
+color:white!important;
+}
+
+/* BUTTONS */
+
+.btn-dark-custom{
+background:var(--dark);
+color:white;
+padding:14px 25px;
+border-radius:3px;
+font-size:13px;
+font-weight:600;
+border:1px solid var(--dark);
+transition:.3s;
+}
+
+.btn-dark-custom:hover{
+background:transparent;
+color:var(--dark);
+}
+
+.btn-light-custom{
+border:1px solid var(--line);
+color:var(--dark);
+padding:14px 25px;
+border-radius:3px;
+font-size:13px;
+font-weight:600;
+transition:.3s;
+}
+
+.btn-light-custom:hover{
+background:var(--dark);
+color:white;
+}
+
+/* HERO */
+
+.hero{
+padding:170px 0 100px;
+min-height:760px;
+display:flex;
+align-items:center;
+}
+
+.hero-label{
+font-size:12px;
+letter-spacing:3px;
+text-transform:uppercase;
+color:var(--accent);
+font-weight:700;
+}
+
+.hero h1{
+font-size:clamp(48px,7vw,92px);
+font-weight:800;
+letter-spacing:-6px;
+line-height:1.08;
+margin:30px 0;
+}
+
+.hero h1 span{
+color:var(--accent);
+}
+
+.hero-description{
+font-size:17px;
+color:var(--muted);
+line-height:1.9;
+max-width:540px;
+}
+
+.hero-image{
+height:480px;
+background:var(--cream);
+position:relative;
+display:flex;
+align-items:center;
+justify-content:center;
+overflow:hidden;
+}
+
+.hero-image img{
+width:100%;
+height:100%;
+object-fit:cover;
+}
+
+.image-placeholder{
+font-size:90px;
+font-family:'Manrope',sans-serif;
+font-weight:800;
+color:#C9BBA6;
+}
+
+.hero-image-caption{
+position:absolute;
+bottom:20px;
+left:20px;
+background:var(--bg);
+padding:12px 18px;
+font-size:11px;
+letter-spacing:2px;
+font-weight:700;
+}
+
+/* COMMON SECTION */
+
+section{
+padding:110px 0;
+}
+
+.section-label{
+font-size:12px;
+font-weight:700;
+letter-spacing:3px;
+text-transform:uppercase;
+color:var(--accent);
+}
+
+.section-title{
+font-size:clamp(35px,4vw,58px);
+font-weight:800;
+letter-spacing:-2px;
+margin:18px 0;
+}
+
+.section-description{
+color:var(--muted);
+line-height:1.9;
+font-size:15px;
+max-width:620px;
+}
+
+/* ABOUT */
+
+.about-section{
+background:var(--white);
+}
+
+.about-photo{
+height:450px;
+background:var(--cream);
+display:flex;
+align-items:center;
+justify-content:center;
+overflow:hidden;
+}
+
+.about-photo img{
+width:100%;
+height:100%;
+object-fit:cover;
+}
+
+.about-photo span{
+font-size:75px;
+font-weight:800;
+color:#C9BBA6;
+}
+
+.about-content{
+padding:20px 0 20px 35px;
+}
+
+.about-content p{
+color:var(--muted);
+font-size:15px;
+line-height:2;
+margin:25px 0;
+}
+
+.info-row{
+padding:15px 0;
+border-bottom:1px solid var(--line);
+font-size:14px;
+}
+
+.info-row strong{
+display:inline-block;
+width:110px;
+}
+
+/* SKILLS */
+
+.skills-section{
+background:var(--bg);
+}
+
+.skill-card{
+padding:32px;
+background:white;
+border:1px solid var(--line);
+height:100%;
+transition:.3s;
+}
+
+.skill-card:hover{
+transform:translateY(-7px);
+border-color:var(--accent);
+}
+
+.skill-icon{
+font-size:28px;
+color:var(--accent);
+margin-bottom:25px;
+}
+
+.skill-card h3{
+font-size:19px;
+font-weight:800;
+margin-bottom:15px;
+}
+
+.skill-card p{
+font-size:14px;
+color:var(--muted);
+line-height:1.8;
+margin:0;
+}
+
+/* PROJECTS */
+
+.work-section{
+background:var(--white);
+}
+
+.project-card{
+background:var(--bg);
+height:100%;
+overflow:hidden;
+}
+
+.project-image{
+height:220px;
+position:relative;
+overflow:hidden;
+display:flex;
+justify-content:center;
+align-items:center;
+transition:.4s;
+}
+
+.project-image:hover{
+transform:scale(1.015);
+}
+
+.project-image img{
+width:100%;
+height:100%;
+object-fit:cover;
+}
+
+.project-name{
+font-family:'Manrope',sans-serif;
+font-size:38px;
+font-weight:800;
+letter-spacing:5px;
+}
+
+.kashvan{
+background:#C5A98A;
+color:#43352B;
+}
+
+.driveo{
+background:#30343A;
+color:#F5F2EC;
+}
+
+.jalport{
+background:#5DA7C6;
+color:white;
+}
+
+.kavro{
+background:#D8D0C2;
+color:#37302A;
+}
+
+.abhyas{
+background:#526E69;
+color:white;
+}
+
+.project-details{
+padding:25px;
+}
+
+.project-category{
+font-size:10px;
+letter-spacing:2px;
+color:var(--accent);
+font-weight:700;
+}
+
+.project-details h3{
+font-size:22px;
+font-weight:800;
+margin:12px 0;
+}
+
+.project-details p{
+font-size:13px;
+color:var(--muted);
+line-height:1.8;
+}
+
+.project-link{
+color:var(--dark);
+font-size:13px;
+font-weight:700;
+border-bottom:1px solid var(--accent);
+padding-bottom:5px;
+}
+
+/* SERVICES */
+
+.services-section{
+background:var(--cream);
+}
+
+.service-card{
+background:var(--bg);
+padding:35px;
+height:100%;
+border:1px solid #D8D0C4;
+transition:.3s;
+}
+
+.service-card:hover{
+background:var(--dark);
+color:white;
+}
+
+.service-number{
+font-size:35px;
+color:var(--accent);
+font-weight:800;
+}
+
+.service-card h3{
+font-size:22px;
+font-weight:800;
+margin:25px 0 15px;
+}
+
+.service-card p{
+font-size:14px;
+line-height:1.9;
+color:var(--muted);
+}
+
+.service-card:hover p{
+color:#D4D0C9;
+}
+
+/* PROCESS */
+
+.process-section{
+background:var(--white);
+}
+
+.process-box{
+border-top:1px solid var(--line);
+padding:25px 0;
+}
+
+.process-box h3{
+font-size:20px;
+font-weight:800;
+margin-bottom:10px;
+}
+
+.process-box p{
+color:var(--muted);
+font-size:14px;
+margin:0;
+}
+
+/* CONTACT */
+
+.contact-section{
+background:var(--bg);
+}
+
+.contact-box{
+background:var(--dark);
+color:white;
+padding:65px;
+}
+
+.contact-box .section-title{
+color:white;
+}
+
+.contact-box p{
+color:#C3C0B9;
+line-height:1.9;
+}
+
+.contact-info{
+margin-top:35px;
+}
+
+.contact-info a{
+display:block;
+color:white;
+margin:20px 0;
+font-size:14px;
+}
+
+.contact-info i{
+color:#C8AB7C;
+margin-right:12px;
+}
+
+.form-control{
+background:transparent;
+border:1px solid #57544F;
+border-radius:0;
+padding:15px;
+color:white;
+}
+
+.form-control:focus{
+background:transparent;
+color:white;
+border-color:#C8AB7C;
+box-shadow:none;
+}
+
+.form-control::placeholder{
+color:#A8A39B;
+}
+
+.form-button{
+background:#D2BE9C;
+color:#242424;
+padding:14px 25px;
+border:1px solid #D2BE9C;
+font-weight:700;
+font-size:13px;
+}
+
+.form-button:hover{
+background:white;
+}
+
+/* FOOTER */
+
+footer{
+background:var(--dark);
+color:#B8B4AC;
+padding:30px 0;
+font-size:13px;
+}
+
+footer a{
+color:#D2BE9C;
+}
+
+.social-links a{
+color:white;
+margin-left:15px;
+font-size:17px;
+}
+
+.social-links a:hover{
+color:#D2BE9C;
+}
+
+/* ANIMATION */
+
+.reveal{
+opacity:0;
+transform:translateY(35px);
+transition:all .8s ease;
+}
+
+.reveal.show{
+opacity:1;
+transform:translateY(0);
+}
+
+/* RESPONSIVE */
+
+@media(max-width:991px){
+
+.hero{
+padding-top:130px;
+}
+
+.hero h1{
+letter-spacing:-3px;
+}
+
+.hero-image{
+height:400px;
+margin-top:40px;
+}
+
+.about-content{
+padding:30px 0 0;
+}
+
+.nav-link{
+margin-left:0;
+}
+
+.nav-contact{
+margin:10px 0;
+display:inline-block;
+}
+
+}
+
+@media(max-width:575px){
+
+section{
+padding:75px 0;
+}
+
+.hero h1{
+font-size:48px;
+}
+
+.hero{
+min-height:auto;
+}
+
+.hero-image{
+height:350px;
+}
+
+.contact-box{
+padding:30px 22px;
+}
+
+.project-image{
+height:230px;
+}
+
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+
+<nav class="navbar navbar-expand-lg fixed-top">
+<div class="container">
+
+<a class="navbar-brand" href="#home">
+VINEET<span>.</span>
+</a>
+
+<button class="navbar-toggler" type="button"
+data-bs-toggle="collapse" data-bs-target="#navbarNav">
+<span class="navbar-toggler-icon"></span>
+</button>
+
+<div class="collapse navbar-collapse" id="navbarNav">
+
+<ul class="navbar-nav ms-auto align-items-lg-center">
+
+<li class="nav-item">
+<a class="nav-link" href="#home">Home</a>
+</li>
+
+<li class="nav-item">
+<a class="nav-link" href="#about">About</a>
+</li>
+
+<li class="nav-item">
+<a class="nav-link" href="#skills">Skills</a>
+</li>
+
+<li class="nav-item">
+<a class="nav-link" href="#work">Portfolio</a>
+</li>
+
+<li class="nav-item">
+<a class="nav-link" href="#services">Services</a>
+</li>
+
+<li class="nav-item">
+<a class="nav-link nav-contact" href="#contact">Let's Talk ↗</a>
+</li>
+
+</ul>
+</div>
+</div>
+</nav>
+
+<!-- HERO -->
+
+<header class="hero" id="home">
+<div class="container">
+
+<div class="row align-items-center">
+
+<div class="col-lg-7">
+
+<div class="hero-label">
+Creative Designer & Developer
+</div>
+
+<h1>
+Turning Ideas Into
+<span>Visual Stories.</span>
+</h1>
+
+<p class="hero-description">
+Hello, I'm Vineet. I create meaningful visual identities
+and modern digital experiences through graphic design
+and web development.
+</p>
+
+<div class="d-flex flex-wrap gap-3 mt-4">
+
+<a href="#work" class="btn btn-dark-custom">
+Explore My Work ↗
+</a>
+
+<a href="#contact" class="btn btn-light-custom">
+Get In Touch
+</a>
+
+</div>
+
+</div>
+
+<div class="col-lg-5">
+
+<div class="hero-image">
+
+<!-- Add your professional photo here -->
+<div class="image-placeholder">V.</div>
+
+<!--
+Replace the placeholder above with:
+<img src="my-photo.jpg" alt="Vineet">
+-->
+
+<div class="hero-image-caption">
+DESIGNER · DEVELOPER
+</div>
+
+</div>
+
+</div>
+
+</div>
+</div>
+</header>
+
+<!-- ABOUT -->
+
+<section class="about-section" id="about">
+<div class="container">
+
+<div class="row align-items-center g-5">
+
+<div class="col-lg-5">
+
+<div class="about-photo">
+
+<!-- Replace with your photo -->
+<span>V.</span>
+
+<!--
+<img src="my-photo.jpg" alt="Vineet">
+-->
+
+</div>
+
+</div>
+
+<div class="col-lg-7">
+
+<div class="about-content">
+
+<div class="section-label">ABOUT ME</div>
+
+<h2 class="section-title">
+A Little About<br>My Journey.
+</h2>
+
+<p>
+I'm Vineet, a creative designer and aspiring web developer
+with a passion for visual storytelling and digital experiences.
+I have completed my B.Com from the University of Delhi
+and a Diploma in Graphic and Web Development from Arena Animation.
+
+I enjoy exploring new ideas, creating thoughtful designs
+and developing user-friendly websites.
+</p>
+
+<div class="info-row">
+<strong>Name</strong> Vineet
+</div>
+
+<div class="info-row">
+<strong>Education</strong> B.Com Graduate
+</div>
+
+<div class="info-row">
+<strong>Diploma</strong> Graphic & Web Development
+</div>
+
+<div class="info-row">
+<strong>Location</strong> India
+</div>
+
+<a href="#contact" class="btn btn-dark-custom mt-4">
+Let's Connect ↗
+</a>
+
+</div>
+</div>
+
+</div>
+</div>
+</section>
+
+<!-- SKILLS -->
+
+<section class="skills-section" id="skills">
+<div class="container">
+
+<div class="section-label">MY EXPERTISE</div>
+
+<h2 class="section-title">Skills & Expertise.</h2>
+
+<p class="section-description mb-5">
+Combining creativity and technical knowledge
+to create effective design and digital solutions.
+</p>
+
+<div class="row g-4">
+
+<div class="col-md-6 col-lg-3">
+<div class="skill-card">
+
+<div class="skill-icon">
+<i class="fa-solid fa-pen-nib"></i>
+</div>
+
+<h3>Graphic Design</h3>
+
+<p>
+Brand identity, logo design, posters,
+social media creatives and layouts.
+</p>
+
+</div>
+</div>
+
+<div class="col-md-6 col-lg-3">
+<div class="skill-card">
+
+<div class="skill-icon">
+<i class="fa-solid fa-code"></i>
+</div>
+
+<h3>Web Development</h3>
+
+<p>
+HTML, CSS, JavaScript, Bootstrap
+and responsive website development.
+</p>
+
+</div>
+</div>
+
+<div class="col-md-6 col-lg-3">
+<div class="skill-card">
+
+<div class="skill-icon">
+<i class="fa-brands fa-figma"></i>
+</div>
+
+<h3>UI / UX Design</h3>
+
+<p>
+Wireframing, prototyping,
+interface design and user experience.
+</p>
+
+</div>
+</div>
+
+<div class="col-md-6 col-lg-3">
+<div class="skill-card">
+
+<div class="skill-icon">
+<i class="fa-solid fa-layer-group"></i>
+</div>
+
+<h3>Design Tools</h3>
+
+<p>
+Photoshop, Illustrator, InDesign
+and CorelDRAW.
+</p>
+
+</div>
+</div>
+
+</div>
+</div>
+</section>
+
+<!-- PORTFOLIO -->
+
+<section class="work-section" id="work">
+<div class="container">
+
+<div class="section-label">SELECTED PROJECTS</div>
+
+<h2 class="section-title">Things I've Created.</h2>
+
+<p class="section-description mb-5">
+A collection of creative projects that reflect
+my approach to branding, graphic design and web development.
+</p>
+
+<div class="row g-4">
+
+<!-- PROJECT 1 -->
+
+<div class="col-md-4">
+<div class="project-card">
+
+<div class="project-image kashvan">
+<img src="images/1.jpg" alt="Kashvan Project">
+</div>
+
+<div class="project-details">
+
+<div class="project-category">
+BRAND IDENTITY · FURNITURE
+</div>
+
+<h3>Kashvan — Modern Royal Living</h3>
+
+<p>
+A premium furniture brand concept combining
+Indian heritage and contemporary design.
+</p>
+
+<a href="https://www.behance.net/gallery/255700559/Kashvan-Branding" 
+   target="_blank" class="btn">
+    View Case Study
+</a>
+
+</div>
+</div>
+</div>
+
+<!-- PROJECT 2 -->
+
+<div class="col-md-4">
+<div class="project-card">
+
+<div class="project-image Rajvilas">
+<img src="images/2.png" alt="RAJVILAS Project">
+</div>
+
+<div class="project-details">
+
+<div class="project-category">
+WEB DESIGN · LUXURY HOTEL
+</div>
+
+<h3>Rajvilas — Luxury Hotel Website</h3>
+
+<p>
+A luxury hotel website designed to showcase elegant spaces, premium hospitality and a seamless browsing experience.
+</p>
+
+<a href="Rajvilas1.html" class="project-link" target="_blank">View Project ↗</a>
+
+</div>
+</div>
+</div>
+
+<!-- PROJECT 3 -->
+
+<div class="col-md-4">
+<div class="project-card">
+
+<div class="project-image jalport">
+<img src="images/4.jpg" alt="JALPORT Project">
+</div>
+
+<div class="project-details">
+
+<div class="project-category">
+BRANDING · MARINE
+</div>
+
+<h3>Jalport — Water Transport</h3>
+
+<p>
+A clean brand identity inspired by water,
+movement and marine transportation.
+</p>
+
+<a href="https://www.behance.net/gallery/255796489/Jalport-import-export-Branding" 
+   target="_blank" class="btn">
+    View Case Study
+</a>
+
+</div>
+</div>
+</div>
+
+<!-- PROJECT 4 -->
+
+<div class="col-md-4">
+<div class="project-card">
+
+<div class="project-image kavro">
+<div class="project-name">KAVRO</div>
+</div>
+
+<div class="project-details">
+
+<div class="project-category">
+E-COMMERCE · SNEAKERS
+</div>
+
+<h3>Kavro — Sneaker Store</h3>
+
+<p>
+An e-commerce website concept with
+a clean product discovery experience.
+</p>
+
+<a href="#" class="project-link">View Project ↗</a>
+
+</div>
+</div>
+</div>
+
+<!-- PROJECT 5 -->
+
+<div class="col-md-4">
+<div class="project-card">
+
+<div class="project-image abhyas">
+<img src="images/3.png" alt="ABHYAS Project">
+</div>
+
+<div class="project-details">
+
+<div class="project-category">
+WEBSITE · EDUCATION
+</div>
+
+<h3>Abhyas — Online Learning</h3>
+
+<p>
+An online learning platform concept
+with a simple and modern course experience.
+</p>
+
+<a href="Abhyas1.html" class="project-link">View Project ↗</a>
+
+</div>
+</div>
+</div>
+
+</div>
+</div>
+</section>
+
+<!-- SERVICES -->
+
+<section class="services-section" id="services">
+<div class="container">
+
+<div class="section-label">WHAT I DO</div>
+
+<h2 class="section-title">My Services.</h2>
+
+<p class="section-description mb-5">
+Creative and digital solutions designed
+to help ideas stand out.
+</p>
+
+<div class="row g-4">
+
+<div class="col-md-4">
+<div class="service-card">
+
+<div class="service-number">01</div>
+
+<h3>Graphic Design</h3>
+
+<p>
+Creating logos, brand identities, posters,
+social media creatives and marketing designs.
+</p>
+
+</div>
+</div>
+
+<div class="col-md-4">
+<div class="service-card">
+
+<div class="service-number">02</div>
+
+<h3>Website Design</h3>
+
+<p>
+Designing clean and modern website layouts,
+landing pages and user-friendly interfaces.
+</p>
+
+</div>
+</div>
+
+<div class="col-md-4">
+<div class="service-card">
+
+<div class="service-number">03</div>
+
+<h3>Web Development</h3>
+
+<p>
+Building responsive and functional websites
+using modern front-end technologies.
+</p>
+
+</div>
+</div>
+
+</div>
+</div>
+</section>
+
+<!-- PROCESS -->
+
+<section class="process-section">
+<div class="container">
+
+<div class="section-label">MY APPROACH</div>
+
+<h2 class="section-title">How I Work.</h2>
+
+<div class="row mt-5">
+
+<div class="col-md-3">
+<div class="process-box">
+<div class="section-label">01 / DISCOVER</div>
+<h3>Understanding</h3>
+<p>Understanding the idea, goals and requirements.</p>
+</div>
+</div>
+
+<div class="col-md-3">
+<div class="process-box">
+<div class="section-label">02 / PLAN</div>
+<h3>Planning</h3>
+<p>Organizing the concept, layout and visual direction.</p>
+</div>
+</div>
+
+<div class="col-md-3">
+<div class="process-box">
+<div class="section-label">03 / CREATE</div>
+<h3>Designing</h3>
+<p>Turning ideas into thoughtful visual experiences.</p>
+</div>
+</div>
+
+<div class="col-md-3">
+<div class="process-box">
+<div class="section-label">04 / DELIVER</div>
+<h3>Final Result</h3>
+<p>Refining and presenting the completed project.</p>
+</div>
+</div>
+
+</div>
+</div>
+</section>
+
+<!-- CONTACT -->
+
+<section class="contact-section" id="contact">
+<div class="container">
+
+<div class="contact-box">
+
+<div class="row g-5">
+
+<div class="col-lg-5">
+
+<div class="section-label">GET IN TOUCH</div>
+
+<h2 class="section-title">
+Let's Create<br>Something Great.
+</h2>
+
+<p>
+Have an idea, a project or an opportunity?
+I'd love to hear from you. Let's connect
+and create something meaningful.
+</p>
+
+<div class="contact-info">
+
+<a href="mailto:your-email@example.com">
+<i class="fa-regular fa-envelope"></i>
+your-email@example.com
+</a>
+
+<a href="#">
+<i class="fa-solid fa-location-dot"></i>
+India
+</a>
+
+</div>
+
+</div>
+
+<div class="col-lg-7">
+
+<form id="contactForm">
+
+<div class="row g-3">
+
+<div class="col-md-6">
+<input type="text" class="form-control"
+placeholder="Your Name" required>
+</div>
+
+<div class="col-md-6">
+<input type="email" class="form-control"
+placeholder="Your Email" required>
+</div>
+
+<div class="col-12">
+<input type="text" class="form-control"
+placeholder="Subject">
+</div>
+
+<div class="col-12">
+<textarea class="form-control" rows="5"
+placeholder="Tell me about your project..." required></textarea>
+</div>
+
+<div class="col-12">
+<button class="form-button" type="submit">
+SEND MESSAGE ↗
+</button>
+</div>
+
+</div>
+
+<p id="formMessage" class="mt-3 small"></p>
+
+</form>
+
+</div>
+
+</div>
+</div>
+</div>
+</section>
+
+<!-- FOOTER -->
+
+<footer>
+<div class="container">
+
+<div class="d-flex justify-content-between align-items-center flex-wrap gap-3">
+
+<div>
+© <span id="year"></span> Vineet. All Rights Reserved.
+</div>
+
+<div class="social-links">
+
+<a href="#" aria-label="Behance">
+<i class="fa-brands fa-behance"></i>
+</a>
+
+<a href="#" aria-label="GitHub">
+<i class="fa-brands fa-github"></i>
+</a>
+
+<a href="#" aria-label="LinkedIn">
+<i class="fa-brands fa-linkedin-in"></i>
+</a>
+
+</div>
+
+<a href="#home">Back to Top ↑</a>
+
+</div>
+</div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+
+// Current year
+document.getElementById("year").textContent =
+new Date().getFullYear();
+
+// Scroll reveal
+const observer = new IntersectionObserver((entries)=>{
+entries.forEach(entry=>{
+if(entry.isIntersecting){
+entry.target.classList.add("show");
+}
+});
+},{threshold:0.12});
+
+document.querySelectorAll(
+".skill-card,.project-card,.service-card,.process-box,.about-content"
+).forEach(element=>{
+element.classList.add("reveal");
+observer.observe(element);
+});
+
+// Mobile navbar close
+document.querySelectorAll(".nav-link").forEach(link=>{
+link.addEventListener("click",()=>{
+const menu=document.getElementById("navbarNav");
+if(menu.classList.contains("show")){
+bootstrap.Collapse.getOrCreateInstance(menu).hide();
+}
+});
+});
+
+// Demo contact form
+document.getElementById("contactForm").addEventListener("submit",function(e){
+e.preventDefault();
+document.getElementById("formMessage").textContent=
+"Thank you! This demo form is not connected to email yet.";
+});
+
+</script>
+
+</body>
+</html>
